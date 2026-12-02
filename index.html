@@ -244,6 +244,19 @@ h3{font-weight:800}
 .lv-hot{transform:translateY(-10px);border:2px solid var(--kick);box-shadow:0 0 0 6px rgba(83,252,24,.08),0 30px 80px -30px rgba(83,252,24,.7)}
 .lv-hot:hover{transform:translateY(-16px)}
 .lv-flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--kick);color:#000;font:900 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.irl-bar{position:relative;display:grid;grid-template-columns:minmax(220px,1.1fr) 3fr auto;gap:18px 22px;align-items:center;margin-top:22px;padding:20px 22px;border-radius:var(--r2);background:linear-gradient(100deg,rgba(255,59,71,.16),transparent 55%),rgba(17,17,26,.88);border:1px solid rgba(255,59,71,.4);backdrop-filter:blur(12px);box-shadow:0 30px 70px -40px rgba(255,59,71,.8)}
+.irl-l .lv-n{background:var(--red);color:#fff}
+.irl-l h3{font:900 26px/1.05 var(--disp);font-stretch:112%;margin:10px 0 4px}
+.irl-l span{color:var(--mute);font-size:14px}
+.irl-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.irl-t{padding:14px 14px 12px;border-radius:14px;background:var(--panel3);border:1px solid rgba(255,255,255,.08)}
+.irl-t b{display:block;font:900 30px/1 var(--disp);font-stretch:112%;letter-spacing:-.02em;color:var(--red);text-shadow:0 0 24px rgba(255,59,71,.45)}
+.irl-t b small{font:700 13px var(--mono);color:#fff;opacity:.8;margin-left:2px}
+.irl-t span{display:block;margin-top:7px;font:700 13.5px/1.3 var(--body)}
+.irl-t:nth-child(3){border-color:rgba(255,59,71,.55)}
+.irl-bar .btn{--bg:var(--red);--fg:#fff;box-shadow:0 10px 30px -8px rgba(255,59,71,.7);white-space:nowrap}
+@media (max-width:1180px){.irl-bar{grid-template-columns:1fr}.irl-bar .btn{width:100%}}
+@media (max-width:520px){.irl-tiers{grid-template-columns:1fr}.irl-t{display:flex;align-items:center;gap:14px}.irl-t span{margin-top:0}}
 .more-bar{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;margin-top:22px;padding:18px 20px;border-radius:var(--r2);background:rgba(17,17,26,.86);border:1px dashed rgba(255,255,255,.22);backdrop-filter:blur(12px)}
 .mb-l b{display:block;font:900 24px var(--disp);font-stretch:112%;color:var(--yellow)}
 .mb-l span{color:var(--mute);font-size:14.5px}
@@ -614,13 +627,13 @@ footer{border-top:1px solid var(--line);background:rgba(7,7,12,.92);padding:48px
     <span>Call / text <a href="tel:+14049107988" data-call>404-910-7988</a></span>
     <span>Gaming setups · LED cloud ceilings · Twitch & Kick setups</span>
     <span>OBS help from $250 · full setups $1,500</span><span>Clip editing from $20</span>
-    <span>IRL LiveU backpack streaming</span>
+    <span>IRL backpack streaming $100/hr</span>
     <span>PC builds · OBS · overlays · Stream Deck</span>
     <span>● Booking now · Atlanta in person + virtual anywhere</span>
     <span>Call / text <a href="tel:+14049107988" data-call>404-910-7988</a></span>
     <span>Gaming setups · LED cloud ceilings · Twitch & Kick setups</span>
     <span>OBS help from $250 · full setups $1,500</span><span>Clip editing from $20</span>
-    <span>IRL LiveU backpack streaming</span>
+    <span>IRL backpack streaming $100/hr</span>
     <span>PC builds · OBS · overlays · Stream Deck</span>
   </div>
 </div>
@@ -763,8 +776,8 @@ footer{border-top:1px solid var(--line);background:rgba(7,7,12,.92);padding:48px
         <div class="lv-top"><span class="lv-n">LV 2</span><span class="lv-ic">🔴</span></div>
         <h3>Streaming Setup</h3>
         <div class="lv-p"><small>typically</small>$500–$1,000</div>
-        <p>Go from zero to live. Your platforms, software, capture and Stream Deck set up the right way.</p>
-        <ul><li>Twitch · Kick · YouTube · TikTok</li><li>Overlays, alerts, multistream</li><li>Elgato + Stream Deck</li></ul>
+        <p>Streaming help on all platforms. Go from zero to live with your software, capture and Stream Deck set up the right way.</p>
+        <ul><li>Twitch · Kick · YouTube · TikTok · FB</li><li>Overlays, alerts, multistream</li><li>Elgato + Stream Deck</li></ul>
         <button class="btn btn-twitch" data-quiz="stream">Get me live</button>
       </article>
       <article class="lv lv-hot rv d2" style="--c:var(--kick)">
@@ -785,9 +798,18 @@ footer{border-top:1px solid var(--line);background:rgba(7,7,12,.92);padding:48px
         <a class="btn btn-ghost" href="tel:+14049107988" data-call>Call to build it out</a>
       </article>
     </div>
+    <div class="irl-bar rv">
+      <div class="irl-l"><span class="lv-n">IRL</span><h3>🎒 IRL streaming, by the hour</h3><span>LiveU backpack: strong data, long battery, go live from anywhere.</span></div>
+      <div class="irl-tiers">
+        <div class="irl-t"><b>$100<small>/hr</small></b><span>Rent the backpack</span></div>
+        <div class="irl-t"><b>$150<small>/hr</small></b><span>Backpack + we hold the camera</span></div>
+        <div class="irl-t"><b>$175<small>/hr</small></b><span>We bring all our own gear</span></div>
+      </div>
+      <button class="btn" data-quiz="irl">Book IRL</button>
+    </div>
     <div class="more-bar rv">
       <div class="mb-l"><b>And more.</b><span>Custom jobs get custom pricing. Call and we'll quote you.</span></div>
-      <div class="mb-chips"><span>☁️ LED cloud ceilings</span><span>🎨 Overlays &amp; graphics</span><span>🎙 Podcast &amp; studio rooms</span><span>🎒 IRL backpack</span><span>🖥 PC builds &amp; repairs</span><span>🎬 Video editing</span><span>✂️ Clip packs from $20</span></div>
+      <div class="mb-chips"><span>☁️ LED cloud ceilings</span><span>🎨 Overlays &amp; graphics</span><span>🎙 Podcast &amp; studio rooms</span><span>🎒 IRL from $100/hr</span><span>🖥 PC builds &amp; repairs</span><span>🎬 Video editing</span><span>✂️ Clip packs from $20</span></div>
       <a class="btn btn-kick" href="tel:+14049107988" data-call>Call for custom pricing</a>
     </div>
   </div>
@@ -987,7 +1009,7 @@ footer{border-top:1px solid var(--line);background:rgba(7,7,12,.92);padding:48px
       <details class="rv"><summary>I don't have any gear yet. Can you still help?</summary><p>That's the best time to call. You go to the store together and get everything you need, so you don't waste money on the wrong stuff.</p></details>
       <details class="rv"><summary>Can I stream to more than one platform?</summary><p>Yes. We've set people up live on TikTok and Twitch at the same time, plus Kick, YouTube, Facebook and more.</p></details>
       <details class="rv"><summary>Can you stream from a Mac or a console?</summary><p>Yes. New-generation Macs (M2, M3, M4, M5), PlayStation and Xbox through Elgato capture cards, and Stream Deck setups.</p></details>
-      <details class="rv"><summary>What about IRL streaming outside?</summary><p>Book the LiveU backpack for IRL streaming: strong data, good battery, stream from anywhere. It's been used for a stream from Mike WiLL Made-It's studio.</p></details>
+      <details class="rv"><summary>What about IRL streaming outside?</summary><p>Book the LiveU backpack for IRL streaming: strong data, good battery, stream from anywhere. It's $100 an hour for the backpack, $150 an hour if you want us holding the camera, and $175 an hour if you want us to bring all our own gear. It's been used for a stream from Mike WiLL Made-It's studio.</p></details>
       <details class="rv"><summary>How do clip packs work?</summary><p>Pick a pack (5 clips $20 up to 100 clips $250), send your stream VODs, and the clipper team cuts them for TikTok, Shorts and Reels.</p></details>
     </div>
   </div>
@@ -1155,16 +1177,16 @@ const PFG={kick:'#000'};
 /* ============ DATA (all from @atled_clouds) ============ */
 const SVC=[
  {k:'setup',n:'Full Gaming Setups',art:P('C9vrXHFAzsx'),tone:'#9146ff',badge:'Most complete',i:'🎮',d:'We go to the store together, pick everything, then we build, wire and light it.',tags:['Table · chair · all','PC'],price:'$1,500'},
- {k:'clouds',n:'LED Cloud Ceilings',art:I('C9iVfbiJDzf'),tone:'#3cf0dc',badge:'Signature',i:'☁️',d:'The ceiling the business is named after. Color + lightning effects, priced by ceiling size.',tags:['RGB','Lightning FX'],price:'Priced by size'},
+ {k:'clouds',n:'LED Cloud Ceilings',art:I('C9iVfbiJDzf'),tone:'#3cf0dc',badge:'Signature',i:'☁️',d:'The ceiling the business is named after. Color + lightning effects, priced by ceiling size.',tags:['RGB','Lightning FX'],price:'Quote by ceiling size'},
  {k:'stream',n:'Streaming Setup',art:P('DNPmsPxgmn4'),tone:'#53fc18',badge:'Start here',i:'🔴',d:'Twitch, Kick, YouTube, TikTok, Facebook, even two at once. Scenes, audio and alerts done right.',tags:['OBS','Streamlabs','Multistream'],price:'$500–$1,000'},
- {k:'overlays',n:'Overlays & Stream Graphics',art:I('C2HkMaqAsqq'),tone:'#b98cff',i:'🎨',d:'Starting-soon screens, overlays, alerts and social tags that match your brand.',tags:['Twitch','Kick'],price:'Custom'},
- {k:'elgato',n:'Elgato · Capture · Stream Deck',art:P('DMkEDvwAaVa'),tone:'#4cc3ff',i:'🎛',d:'Console streaming with capture cards, plus Stream Deck buttons mapped and working.',tags:['PS5 · Xbox','Stream Deck'],price:'OBS help from $250'},
- {k:'irl',n:'IRL Streaming Backpack',art:P('DPXwJ-JAGDd'),tone:'#ff3b47',badge:'New',i:'🎒',d:'Book the LiveU backpack: strong data, long battery, stream from anywhere.',tags:['LiveU','Bonded data'],price:'Book the backpack'},
- {k:'pc',n:'PC Builds & Tech Help',art:I('C_0Ypqip8uE'),tone:'#ffc21f',i:'🖥',d:'PC builds, PC problems, monitor swaps, plus streaming on M2–M5 Macs.',tags:['Builds','Repairs','Mac'],price:'Let\'s talk'},
- {k:'podcast',n:'Podcast & Studio Rooms',art:I('C7SJ2H2Jb1u'),tone:'#ff6a3d',i:'🎙',d:'Podcast rooms that stream to Twitch, YouTube and Facebook at the same time.',tags:['Cameras','Mics','Multi-cam'],price:'Custom'},
+ {k:'overlays',n:'Overlays & Stream Graphics',art:I('C2HkMaqAsqq'),tone:'#b98cff',i:'🎨',d:'Starting-soon screens, overlays, alerts and social tags that match your brand.',tags:['Twitch','Kick'],price:'Call for price'},
+ {k:'elgato',n:'Elgato · Capture · Stream Deck',art:P('DMkEDvwAaVa'),tone:'#4cc3ff',i:'🎛',d:'Console streaming with capture cards, plus Stream Deck buttons mapped and working.',tags:['PS5 · Xbox','Stream Deck'],price:'From $250'},
+ {k:'irl',n:'IRL Streaming Backpack',art:P('DPXwJ-JAGDd'),tone:'#ff3b47',badge:'New',i:'🎒',d:'Rent the LiveU backpack for $100/hr. $150/hr with us on camera, $175/hr if we bring all our gear.',tags:['$100/hr','Camera op $150','Our gear $175'],price:'From $100/hr'},
+ {k:'pc',n:'PC Builds & Tech Help',art:I('C_0Ypqip8uE'),tone:'#ffc21f',i:'🖥',d:'PC builds, PC problems, monitor swaps, plus streaming on M2–M5 Macs.',tags:['Builds','Repairs','Mac'],price:'Call for price'},
+ {k:'podcast',n:'Podcast & Studio Rooms',art:I('C7SJ2H2Jb1u'),tone:'#ff6a3d',i:'🎙',d:'Podcast rooms that stream to Twitch, YouTube and Facebook at the same time.',tags:['Cameras','Mics','Multi-cam'],price:'Call for price'},
  {k:'clips',n:'Clip Editing for Streamers',art:P('DL6R5GfgU5Y'),tone:'#fe2c55',badge:'From $20',i:'✂️',d:'Your streams cut into TikToks, Shorts and Reels. 5 clips $20 → 100 clips $250.',tags:['TikTok','Shorts','Reels'],price:'From $20'},
- {k:'editing',n:'Video Editing & Promo',art:I('DLCBhvQAelM'),tone:'#25f4ee',i:'🎬',d:'YouTube videos, 20vs1 clips, thumbnails, flyers and social media promo.',tags:['YouTube','Thumbnails','Flyers'],price:'Custom'},
- {k:'virtual',n:'Virtual Setup · Any State',art:P('DL35-PvAM7V'),tone:'#7c8cff',i:'🌎',d:"Not in Atlanta? We set you up virtually, wherever you are.",tags:['Remote','Screen share'],price:'Let\'s talk'},
+ {k:'editing',n:'Video Editing & Promo',art:I('DLCBhvQAelM'),tone:'#25f4ee',i:'🎬',d:'YouTube videos, 20vs1 clips, thumbnails, flyers and social media promo.',tags:['YouTube','Thumbnails','Flyers'],price:'Call for price'},
+ {k:'virtual',n:'Virtual Setup · Any State',art:P('DL35-PvAM7V'),tone:'#7c8cff',i:'🌎',d:"Not in Atlanta? We set you up virtually, wherever you are.",tags:['Remote','Screen share'],price:'From $250'},
 ];
 const WORK=[
  ['C9vrXHFAzsx','FunnyMarco','@funnymarco','Full gaming setup (after)','setup celeb',['twitch'],'Gaming setup for FunnyMarco: new desk, monitor and chair, built and lit.'],
