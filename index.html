@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ATL LED Clouds — Gaming Setups, LED Cloud Ceilings & Streaming Help · Atlanta</title>
+<meta name="description" content="If your setup isn't done by ATL LED Clouds, it's not done right. Gaming setups, LED cloud ceilings, Twitch & Kick streaming setups, OBS, overlays, IRL backpacks and clip editing. Atlanta in person, virtual anywhere. Call 404-910-7988.">
+<meta name="theme-color" content="#08080d">
+<meta property="og:title" content="ATL LED Clouds — Get your setup done right">
+<meta property="og:description" content="Gaming setups, LED cloud ceilings, streaming setups and clip editing. Atlanta + virtual. Call 404-910-7988.">
+<meta property="og:image" content="assets/logo-512.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700;800&family=Lilita+One&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"ATL LED Clouds","telephone":"+1-404-910-7988","address":{"@type":"PostalAddress","addressLocality":"Atlanta","addressRegion":"GA","addressCountry":"US"},"image":"assets/logo-512.png","sameAs":["https://www.instagram.com/atled_clouds/","https://www.instagram.com/1xsboylive/","https://kick.com/1xsboy","https://www.twitch.tv/1xsboy_"],"description":"Gaming setups, LED cloud ceilings, streaming setups, overlays, IRL streaming and clip editing."}</script>
+<style>
+:root{
+  --bg:#07070c; --bg2:#0d0d15; --panel:#13131c; --panel2:#1a1a26; --panel3:#232333;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#f2f2f5; --mute:#a3a3b5; --dim:#6d6d80;
+  --teal:#3cf0dc; --teal2:#14c9b6; --red:#ff3b47; --yellow:#ffc21f; --blue:#3a6dff; --sky:#4cc3ff;
+  --twitch:#9146ff; --kick:#53fc18; --yt:#ff0033; --tt1:#25f4ee; --tt2:#fe2c55; --fb:#1877f2; --rumble:#85c742; --obs:#c9c9d6;
+  --live:#eb0400;
+  --r:16px; --r2:24px;
+  --disp:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mark:"Lilita One","Archivo",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(16px,4vw,40px); --max:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.pi{width:1em;height:1em;display:inline-block;vertical-align:-.125em;flex:none}
+.ico{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- sky (fixed LED cloud canvas) ---------- */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main,header,footer,.pv-bar,.strip{position:relative;z-index:2}
+
+/* ---------- preview bar ---------- */
+.pv-bar{display:flex;gap:10px 18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px var(--pad);background:linear-gradient(90deg,#111 0,#1b1b1b 100%);border-bottom:1px solid #2a2a2a;font:600 13px/1.3 var(--body);color:#d8d8d8;text-align:center}
+.pv-bar b{color:#fff}
+.pv-bar .pv-tag{font:700 11px var(--mono);letter-spacing:.08em;color:#111;background:#ffd34d;border-radius:4px;padding:3px 7px}
+.pv-bar a.pv-cta{background:#fff;color:#000;border-radius:999px;padding:6px 13px;font-weight:800}
+.pv-bar a.pv-link{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- promo strip ---------- */
+.strip{background:linear-gradient(90deg,var(--teal),var(--sky) 30%,var(--twitch) 60%,var(--kick));color:#05050a;font:800 12.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
+.strip .track{display:inline-flex;gap:40px;padding:10px 0;animation:marq 38s linear infinite}
+.strip span{display:inline-flex;align-items:center;gap:10px}
+.strip span::after{content:"✦";opacity:.55;margin-left:30px}
+.strip a{text-decoration:underline;text-underline-offset:3px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- nav ---------- */
+header.nav{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+header.nav.scrolled{background:rgba(9,9,15,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #000,0 0 0 4px var(--teal),0 0 24px rgba(60,240,220,.55);animation:pulseRing 3.2s ease-in-out infinite}
+@keyframes pulseRing{50%{box-shadow:0 0 0 2px #000,0 0 0 4px var(--twitch),0 0 30px rgba(145,70,255,.7)}}
+.brand .wm{font-size:22px}
+.search{flex:1;max-width:440px;margin:0 auto;display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--twitch);box-shadow:0 0 0 3px rgba(145,70,255,.3)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);padding:10px 14px;font:500 14px var(--body);min-width:0}
+.search button{background:var(--panel3);padding:0 13px;align-self:stretch;display:grid;place-items:center;color:var(--mute)}
+.nav-links{display:flex;gap:4px;font:600 14px var(--body)}
+.nav-links a{padding:8px 11px;border-radius:8px;color:var(--mute);transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:var(--panel2)}
+.nav-cta{display:flex;gap:8px;flex:none}
+
+/* ---------- buttons ---------- */
+.btn{--bg:#fff;--fg:#000;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;background:var(--bg);color:var(--fg);font:800 15px/1.1 var(--body);letter-spacing:.01em;white-space:nowrap;position:relative;transition:transform .15s cubic-bezier(.3,1.6,.6,1),box-shadow .2s,filter .2s;isolation:isolate}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-kick{--bg:var(--kick);--fg:#000;box-shadow:0 0 0 0 rgba(83,252,24,.6),0 10px 30px -8px rgba(83,252,24,.55)}
+.btn-kick:hover{box-shadow:0 0 0 4px rgba(83,252,24,.25),0 14px 40px -8px rgba(83,252,24,.7)}
+.btn-twitch{--bg:var(--twitch);--fg:#fff;box-shadow:0 10px 30px -8px rgba(145,70,255,.6)}
+.btn-twitch:hover{box-shadow:0 0 0 4px rgba(145,70,255,.3),0 14px 40px -8px rgba(145,70,255,.8)}
+.btn-ghost{--bg:rgba(255,255,255,.06);--fg:#fff;border:1px solid var(--line2);backdrop-filter:blur(8px)}
+.btn-ghost:hover{--bg:rgba(255,255,255,.12)}
+.btn-teal{--bg:var(--teal);--fg:#00201c;box-shadow:0 10px 30px -8px rgba(60,240,220,.6)}
+.btn-lg{padding:17px 26px;font-size:17px;border-radius:14px}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.btn .ring{animation:ring 2.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}72%{transform:rotate(12deg)}79%{transform:rotate(-8deg)}86%{transform:rotate(5deg)}}
+.btn-shine{overflow:hidden}
+.btn-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite;z-index:-1;mix-blend-mode:overlay}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+
+/* ---------- wordmark (his logo, rebuilt live) ---------- */
+.wm{font-family:var(--mark);font-weight:400;letter-spacing:.01em;line-height:.92;display:inline-flex;flex-wrap:wrap;gap:0 .22em;align-items:baseline;-webkit-text-stroke:.075em #000;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #000) drop-shadow(0 0 .35em rgba(60,240,220,.25))}
+.wm .a{color:#fff}
+.wm .l{color:var(--red)} .wm .e{color:var(--yellow)} .wm .d{color:#2457d6}
+.wm .led b{font-weight:400;display:inline-block;animation:ledflick 6s infinite}
+.wm .led b:nth-child(2){animation-delay:.4s}.wm .led b:nth-child(3){animation-delay:.8s}
+@keyframes ledflick{0%,92%,100%{filter:none}93%{filter:brightness(1.9) drop-shadow(0 0 .25em currentColor)}95%{filter:brightness(.7)}97%{filter:brightness(1.6) drop-shadow(0 0 .3em currentColor)}}
+.wm .c{color:transparent;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='44'><rect width='64' height='44' fill='white'/><g fill='%234cc3ff' stroke='%23103a78' stroke-width='1.3'><path d='M5 24a6 6 0 0 1 6-6 7.5 7.5 0 0 1 14 1.5 5 5 0 0 1 2.5 9.5H9a4.5 4.5 0 0 1-4-5z'/><path d='M38 9a5 5 0 0 1 5-5 6.5 6.5 0 0 1 12 1.5 4.3 4.3 0 0 1 2 8H41a3.7 3.7 0 0 1-3-4.5z'/><path d='M40 37a4 4 0 0 1 4-4 5.3 5.3 0 0 1 9.5 1 3.6 3.6 0 0 1 1.8 6.5H43a3.2 3.2 0 0 1-3-3.5z'/></g></svg>") 0 0/.9em auto;-webkit-background-clip:text;background-clip:text;animation:cloudpan 18s linear infinite}
+@keyframes cloudpan{to{background-position:9em 0}}
+
+/* ---------- section scaffolding ---------- */
+section{position:relative;padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);padding:8px 12px;border:1px solid rgba(60,240,220,.3);background:rgba(60,240,220,.07);border-radius:999px}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(235,4,0,.7);animation:livedot 1.6s infinite}
+@keyframes livedot{70%{box-shadow:0 0 0 8px rgba(235,4,0,0)}100%{box-shadow:0 0 0 0 rgba(235,4,0,0)}}
+h1,h2,h3{font-family:var(--disp);font-stretch:112%;letter-spacing:-.02em;margin:0;line-height:.98}
+h2{font-size:clamp(34px,5.4vw,68px);font-weight:900}
+h3{font-weight:800}
+.lede{color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:640px;margin:18px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{margin-top:16px}
+.grad{background:linear-gradient(90deg,var(--teal),var(--sky),var(--twitch),var(--tt2),var(--yellow),var(--kick),var(--teal));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 9s linear infinite}
+@keyframes gradmove{to{background-position:300% 0}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--panel3);color:#d6d6e2;font:600 12px/1.2 var(--body);white-space:nowrap}
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:var(--live);color:#fff;font:800 11.5px/1 var(--body);letter-spacing:.06em;padding:5px 8px;border-radius:5px;text-transform:uppercase}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.built-pill{display:inline-flex;align-items:center;gap:5px;background:var(--kick);color:#000;font:800 11px/1 var(--body);letter-spacing:.05em;padding:5px 8px;border-radius:5px;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hero-wall{position:absolute;inset:-10% -5% 0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;transform:perspective(1400px) rotateX(18deg) rotateZ(-8deg) scale(1.25);opacity:.28;z-index:-1;mask-image:radial-gradient(ellipse 70% 65% at 60% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 65% at 60% 45%,#000 20%,transparent 75%)}
+.wall-col{display:flex;flex-direction:column;gap:14px;animation:wallup 60s linear infinite}
+.wall-col:nth-child(even){animation-direction:reverse;animation-duration:75s}
+.wall-col>*{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111;flex:none}
+.wall-col img,.wall-col video{width:100%;height:100%;object-fit:cover}
+@keyframes wallup{to{transform:translateY(-50%)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,92px);font-weight:900;margin:22px 0 0;text-wrap:balance}
+.hero h1 .wm{font-size:.98em;vertical-align:-.02em;-webkit-text-stroke:.06em #000}
+.hero h1 .no{position:relative;white-space:nowrap}
+.hero h1 .nb{white-space:nowrap}
+.hero h1 .no::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.14em;background:linear-gradient(90deg,var(--red),var(--yellow),#2f6bff);border-radius:4px;transform-origin:left;animation:underline 1.2s .8s cubic-bezier(.7,0,.2,1) both;z-index:-1}
+@keyframes underline{from{transform:scaleX(0)}}
+.hero .sub{margin:22px 0 0;color:#d4d4de;text-shadow:0 1px 14px #000,0 0 2px #000;font-size:clamp(16px,1.55vw,19.5px);max-width:610px}
+.hero .sub b{color:#fff}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.avs{display:flex}
+.avs img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-11px;background:#222}
+.avs img:first-child{margin-left:0}
+.trust p{margin:0;font:500 14px/1.35 var(--body);color:var(--mute)}
+.trust p b{color:#fff}
+.plat-mini{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.plat-mini span{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--panel2);border:1px solid var(--line)}
+
+/* stage = player + chat (Twitch layout) */
+.stage{position:relative;display:grid;grid-template-columns:1fr 250px;border-radius:var(--r2);overflow:hidden;background:var(--panel);border:1px solid var(--line2);box-shadow:0 40px 120px -30px rgba(145,70,255,.55),0 0 0 1px rgba(60,240,220,.12);height:clamp(460px,46vw,600px);transform:perspective(1600px) rotateY(-7deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.stage:hover{transform:perspective(1600px) rotateY(-2deg) rotateX(1deg)}
+.player{position:relative;background:#000;overflow:hidden}
+.player .bgblur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.6) brightness(.55);transition:background-image .6s}
+.player video{position:absolute;top:0;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:9/16;transform:translateX(-50%);object-fit:cover;opacity:0;transition:opacity .8s}
+.player video.on{opacity:1}
+.p-top{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;align-items:center;z-index:3}
+.p-top .vc{background:rgba(0,0,0,.6);font:700 12px var(--body);padding:5px 8px;border-radius:5px;backdrop-filter:blur(6px)}
+.p-bot{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:3;display:flex;align-items:flex-end;gap:10px}
+.p-bot .cap{flex:1;min-width:0}
+.p-bot .cap b{display:block;font:800 15px/1.2 var(--body)}
+.p-bot .cap span{font:500 12.5px var(--body);color:#cfcfda}
+.p-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;backdrop-filter:blur(6px);flex:none}
+.p-btn:hover{background:rgba(255,255,255,.25)}
+.p-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--twitch);z-index:4;width:0}
+.chat{display:flex;flex-direction:column;background:var(--bg2);border-left:1px solid var(--line);min-height:0}
+.chat-h{padding:11px 12px;border-bottom:1px solid var(--line);font:800 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.chat-h small{font:600 10px var(--mono);color:var(--dim);letter-spacing:.02em;text-transform:none}
+.chat-body{flex:1;overflow:hidden;position:relative;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;mask-image:linear-gradient(transparent,#000 22%);-webkit-mask-image:linear-gradient(transparent,#000 22%)}
+.msg{font:500 13px/1.4 var(--body);color:#e4e4ec;animation:msgin .45s cubic-bezier(.2,.8,.2,1) both;word-wrap:break-word}
+.msg .u{font-weight:800}
+.msg .bd{display:inline-block;width:15px;height:15px;border-radius:3px;vertical-align:-3px;margin-right:4px;font:900 9px/15px var(--body);text-align:center;color:#000}
+@keyframes msgin{from{opacity:0;transform:translateY(12px)}}
+.chat-in{margin:8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);padding:9px 10px;font:500 12.5px var(--body);color:var(--dim);display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:border-color .2s}
+.chat-in:hover{border-color:var(--twitch);color:var(--mute)}
+.chat-in b{background:var(--twitch);color:#fff;padding:5px 9px;border-radius:6px;font:800 11.5px var(--body)}
+.orbit{position:absolute;z-index:5;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;box-shadow:0 14px 34px -8px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.18);animation:float 6s ease-in-out infinite}
+.orbit.o1{background:var(--twitch);color:#fff;left:-26px;top:14%}
+.orbit.o2{background:var(--kick);color:#000;right:228px;top:-22px;animation-delay:-2s}
+.orbit.o3{background:#fff;color:var(--yt);left:-18px;bottom:16%;animation-delay:-4s}
+.orbit.o4{background:#000;color:#fff;right:-18px;bottom:10%;animation-delay:-1s;box-shadow:-3px -2px 0 var(--tt1),3px 2px 0 var(--tt2),0 14px 34px -8px rgba(0,0,0,.7)}
+@keyframes float{50%{transform:translateY(-12px) rotate(-4deg)}}
+.hero-right{position:relative}
+
+/* ---------- platforms strip ---------- */
+.plats{padding:28px 0;border-block:1px solid var(--line);background:rgba(10,10,16,.65);backdrop-filter:blur(10px);overflow:hidden}
+.plats .lbl{text-align:center;font:700 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+.plat-track{display:flex;width:max-content;gap:14px;animation:marq 44s linear infinite}
+.plats:hover .plat-track{animation-play-state:paused}
+.plat{display:flex;align-items:center;gap:11px;padding:12px 20px 12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font:800 17px var(--disp);font-stretch:105%;white-space:nowrap;transition:transform .2s,border-color .2s,box-shadow .2s}
+.plat .pi{font-size:26px}
+.plat:hover{transform:translateY(-3px);border-color:currentColor;box-shadow:0 10px 30px -10px currentColor}
+
+/* ---------- names marquee ---------- */
+.names{padding:34px 0 0;overflow:hidden}
+.names-track{display:flex;width:max-content;gap:46px;animation:marq 50s linear infinite reverse;align-items:center}
+.names-track span{font:900 clamp(26px,3.6vw,46px)/1 var(--disp);font-stretch:118%;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.35);white-space:nowrap;transition:color .3s}
+.names-track span:nth-child(3n+1){color:#fff;-webkit-text-stroke:0}
+.names-track span:hover{color:var(--teal);-webkit-text-stroke:0}
+.names-track i{width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px var(--teal);flex:none}
+
+/* ---------- offers (Twitch "Browse" box-art) ---------- */
+.offers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px)}
+.box{position:relative;display:flex;flex-direction:column;cursor:pointer;text-align:left}
+.box-art{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#111;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.box::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:3/4;border-radius:14px;background:var(--tone);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.box:hover .box-art{transform:translate(8px,-8px)}
+.box:hover::before{transform:none}
+.box-art img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:saturate(1.15)}
+.box:hover .box-art img{transform:scale(1.07)}
+.box-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.25) 50%,color-mix(in srgb,var(--tone) 70%,#000) 100%)}
+.box-art .t{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;font:900 clamp(21px,2vw,27px)/.95 var(--disp);font-stretch:110%;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.box-art .badge{position:absolute;top:12px;left:12px;z-index:2;font:800 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:#fff;color:#000}
+.box-art .ic{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);font-size:18px}
+.box-meta{padding:12px 2px 0}
+.box-meta h3{font:800 16px/1.25 var(--body);font-stretch:100%;letter-spacing:0}
+.box-meta p{margin:5px 0 9px;color:var(--mute);font-size:13.5px;line-height:1.45}
+.box-meta .tags{display:flex;gap:6px;flex-wrap:wrap}
+.box-meta .price{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font:800 14px var(--body);color:var(--tone)}
+.box-meta .price span:last-child{color:#fff;font-size:13px;opacity:.85;display:inline-flex;gap:5px;align-items:center;transition:gap .2s}
+.box:hover .box-meta .price span:last-child{gap:9px;opacity:1}
+
+/* ---------- levels ---------- */
+.lv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.lv{position:relative;display:flex;flex-direction:column;padding:24px 22px 22px;border-radius:var(--r2);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 45%),rgba(17,17,26,.86);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);backdrop-filter:blur(12px);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.lv:hover{transform:translateY(-8px);box-shadow:0 30px 70px -28px var(--c)}
+.lv-top{display:flex;justify-content:space-between;align-items:center}
+.lv-n{font:900 12px var(--mono);letter-spacing:.12em;background:var(--c);color:#000;padding:5px 9px;border-radius:6px}
+.lv-ic{font-size:30px}
+.lv h3{font-size:26px;font-weight:900;margin-top:18px}
+.lv-p{margin:10px 0 0;font:900 clamp(34px,3.2vw,44px)/1 var(--disp);font-stretch:112%;letter-spacing:-.03em;color:var(--c);text-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
+.lv-p small{display:block;font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-shadow:none;margin-bottom:6px}
+.lv p{color:#cfcfda;font-size:14.5px;margin:14px 0 0}
+.lv ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px;flex:1}
+.lv li{display:flex;gap:9px;font:600 14px var(--body)}
+.lv li::before{content:"";width:16px;height:16px;flex:none;margin-top:2px;border-radius:50%;background:var(--c) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.5l2.5 2.5L12 5.5' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/></svg>") center/100%}
+.lv .btn{width:100%}
+.lv-hot{transform:translateY(-10px);border:2px solid var(--kick);box-shadow:0 0 0 6px rgba(83,252,24,.08),0 30px 80px -30px rgba(83,252,24,.7)}
+.lv-hot:hover{transform:translateY(-16px)}
+.lv-flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--kick);color:#000;font:900 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.lv-note{text-align:center;color:var(--mute);font-size:14px;margin:26px 0 0}
+@media (max-width:1180px){.lv-grid{grid-template-columns:1fr 1fr}.lv-hot{transform:none}}
+@media (max-width:680px){.lv-grid{grid-template-columns:1fr}}
+
+/* ---------- LED clouds demo ---------- */
+.clouds{overflow:hidden;padding:0}
+.clouds-in{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;border-block:1px solid var(--line)}
+.clouds-vid{position:absolute;inset:0;overflow:hidden}
+.clouds-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:filter 1s}
+.clouds-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,12,.94) 0%,rgba(7,7,12,.7) 42%,rgba(7,7,12,.1) 75%),linear-gradient(0deg,var(--bg),transparent 25%,transparent 75%,var(--bg))}
+.clouds .copy{position:relative;z-index:2;max-width:620px;padding:clamp(70px,9vw,120px) 0}
+.swatches{display:flex;gap:10px;margin:28px 0 8px;flex-wrap:wrap}
+.sw{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.6),0 0 22px var(--c);transition:transform .2s;position:relative}
+.sw:hover{transform:scale(1.12)}
+.sw.on{transform:scale(1.15);box-shadow:0 0 0 3px #000,0 0 0 5px #fff,0 0 30px var(--c)}
+.sw.storm{background:conic-gradient(var(--red),var(--yellow),var(--kick),var(--teal),var(--twitch),var(--tt2),var(--red))}
+.sw-l{font:600 13px var(--mono);color:var(--mute)}
+.bolt-btn{margin-top:22px}
+.cloud-facts{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.cloud-facts div{font:500 13.5px var(--body);color:var(--mute)}
+.cloud-facts b{display:block;font:900 22px var(--disp);color:#fff;font-stretch:110%}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.55),transparent 60%);opacity:0;pointer-events:none;z-index:1}
+.flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:1}16%{opacity:.15}26%{opacity:.85}100%{opacity:0}}
+
+/* ---------- work (channels we've built) ---------- */
+.work-wrap{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.rail{position:sticky;top:84px;background:rgba(13,13,21,.78);border:1px solid var(--line);border-radius:var(--r);padding:12px 8px;backdrop-filter:blur(12px);max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}
+.rail h4{margin:4px 8px 10px;font:800 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ch{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;cursor:pointer;transition:background .2s}
+.ch:hover{background:var(--panel2)}
+.ch img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:#222}
+.ch .n{flex:1;min-width:0}
+.ch .n b{display:block;font:700 13.5px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .n span{font:500 12px var(--body);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ch .st{display:flex;align-items:center;gap:5px;font:600 11.5px var(--body);color:var(--mute)}
+.ch .st i{width:8px;height:8px;border-radius:50%;background:var(--kick)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:9px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font:700 13.5px var(--body);color:#dcdce6;transition:all .2s}
+.chip:hover{background:var(--panel3)}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.chip .c{opacity:.55;margin-left:4px;font-weight:600}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.clip{position:relative;cursor:pointer;text-align:left}
+.clip .th{position:relative;aspect-ratio:9/14;border-radius:14px;overflow:hidden;background:#111;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.clip:hover .th{transform:translateY(-5px);box-shadow:0 18px 40px -14px rgba(60,240,220,.45),0 0 0 2px var(--teal)}
+.clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip video{opacity:0;transition:opacity .3s}
+.clip.playing video{opacity:1}
+.clip .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 55%,rgba(0,0,0,.85));z-index:2}
+.clip .tl{position:absolute;top:10px;left:10px;z-index:3;display:flex;gap:6px}
+.clip .tr{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:5px}
+.clip .tr span{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px}
+.clip .bl{position:absolute;left:12px;right:12px;bottom:12px;z-index:3}
+.clip .bl b{display:block;font:800 14.5px/1.25 var(--body)}
+.clip .bl span{font:600 12.5px var(--body);color:var(--teal)}
+.clip .play{position:absolute;left:50%;top:50%;z-index:3;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:all .25s}
+.clip:hover .play{opacity:1;transform:none}
+.more-row{display:flex;justify-content:center;margin-top:28px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:var(--r)}
+
+/* ---------- before/after ---------- */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.ba{position:relative;aspect-ratio:9/13;max-height:720px;border-radius:var(--r2);overflow:hidden;background:#000;user-select:none;touch-action:pan-y;box-shadow:0 30px 90px -30px rgba(60,240,220,.4);border:1px solid var(--line2);margin-inline:auto;width:100%;max-width:520px}
+.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;z-index:3;box-shadow:0 0 18px rgba(255,255,255,.8)}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:900 20px var(--body);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ba .lb{position:absolute;top:14px;z-index:3;font:900 13px var(--disp);letter-spacing:.1em;padding:7px 11px;border-radius:7px}
+.ba .lb.b{left:14px;background:rgba(0,0,0,.7);color:#fff}
+.ba .lb.a{right:14px;background:var(--kick);color:#000}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba-points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.ba-points li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(19,19,28,.75);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.ba-points li b{display:block;font-weight:800}
+.ba-points li span{color:var(--mute);font-size:14.5px}
+.ba-points .n{font:900 15px var(--mono);color:var(--teal);flex:none;width:30px}
+
+/* ---------- testimonials ---------- */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tst{position:relative;border-radius:var(--r2);overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.tst:hover{transform:translateY(-6px);box-shadow:0 26px 60px -24px var(--glow,rgba(145,70,255,.6))}
+.tst .vid{position:relative;aspect-ratio:4/5;background:#000;cursor:pointer;overflow:hidden}
+.tst .vid video,.tst .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tst .vid .snd{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:7px;align-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;font:700 12.5px var(--body)}
+.tst .q{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column}
+.tst .q blockquote{margin:0;font:700 18px/1.4 var(--body);flex:1}
+.tst .q blockquote::before{content:"“";display:block;font:900 54px/.6 var(--disp);color:var(--glow2,var(--twitch));margin-bottom:6px}
+.tst .who{display:flex;align-items:center;gap:10px;margin-top:16px}
+.tst .who img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.tst .who b{display:block;font-size:14.5px}
+.tst .who span{font-size:12.5px;color:var(--mute)}
+.tst .who .vf{width:16px;height:16px;border-radius:50%;background:var(--twitch);display:inline-grid;place-items:center;vertical-align:-3px;margin-left:4px}
+.proof-band{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proof{padding:18px;border-radius:16px;background:rgba(19,19,28,.75);border:1px solid var(--line);backdrop-filter:blur(8px);font:600 14.5px/1.45 var(--body)}
+.proof small{display:block;margin-top:10px;color:var(--teal);font:700 12.5px var(--mono)}
+
+/* ---------- clip editing ---------- */
+.clipshop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.menu-list div{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(19,19,28,.75);border:1px solid var(--line);font:700 14.5px var(--body)}
+.menu-list i{width:9px;height:9px;border-radius:2px;flex:none;transform:rotate(45deg)}
+.calc{position:relative;border-radius:var(--r2);padding:clamp(22px,3vw,34px);background:linear-gradient(160deg,rgba(254,44,85,.18),rgba(37,244,238,.1) 60%,rgba(145,70,255,.15)),var(--panel);border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 90px -30px rgba(254,44,85,.45)}
+.calc .lbl{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.calc .big{display:flex;align-items:baseline;gap:14px;margin:12px 0 4px;flex-wrap:wrap}
+.calc .big .n{font:900 clamp(64px,9vw,112px)/.9 var(--disp);font-stretch:115%;letter-spacing:-.04em}
+.calc .big .u{font:800 22px var(--disp);color:var(--mute)}
+.calc .pr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.calc .pr .p{font:900 44px var(--disp);color:var(--kick);text-shadow:0 0 30px rgba(83,252,24,.45)}
+.calc .pr .pc{font:600 14px var(--mono);color:var(--mute);background:var(--panel3);padding:6px 10px;border-radius:8px}
+.range{width:100%;margin:26px 0 8px;-webkit-appearance:none;appearance:none;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--tt2),var(--tt1)) 0/var(--fill,30%) 100% no-repeat,var(--panel3);outline:none}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--tt2);box-shadow:0 4px 18px rgba(254,44,85,.6);cursor:grab}
+.range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--tt2);cursor:grab}
+.ticks{display:flex;justify-content:space-between;font:600 11.5px var(--mono);color:var(--dim)}
+.ticks button{color:inherit;padding:4px 2px}
+.ticks button.on{color:#fff}
+.calc .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.calc .packs button{padding:11px 6px;border-radius:11px;background:var(--panel3);border:1px solid var(--line);font:800 14px var(--body);transition:all .2s}
+.calc .packs button small{display:block;font:600 11.5px var(--mono);color:var(--kick);margin-top:2px}
+.calc .packs button.on,.calc .packs button:hover{border-color:var(--tt1);background:rgba(37,244,238,.12)}
+
+/* ---------- founder (Kick channel page) ---------- */
+.fd{border-radius:var(--r2);overflow:hidden;background:var(--panel);border:1px solid var(--line2);box-shadow:0 40px 120px -40px rgba(83,252,24,.35)}
+.fd-banner{position:relative;height:clamp(150px,20vw,240px);overflow:hidden;background:#0a0a0a}
+.fd-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(1.6) brightness(.7);transform:scale(1.05)}
+.fd-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(83,252,24,.35),transparent 35%,transparent 60%,rgba(145,70,255,.45)),linear-gradient(0deg,var(--panel),transparent 70%)}
+.fd-banner .bw{position:absolute;right:clamp(14px,3vw,34px);bottom:18px;z-index:2;font-size:clamp(26px,4.4vw,52px)}
+.fd-main{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,3vw,40px);padding:0 clamp(18px,3vw,36px) clamp(22px,3vw,36px)}
+.fd-id{display:flex;gap:18px;align-items:flex-end;margin-top:-56px;position:relative;z-index:2;flex-wrap:wrap}
+.fd-av{width:128px;height:128px;border-radius:50%;padding:4px;background:var(--kick);flex:none;box-shadow:0 0 40px rgba(83,252,24,.5)}
+.fd-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--panel)}
+.fd-id h2{font-size:clamp(32px,4vw,50px);display:flex;align-items:center;gap:10px}
+.vf-k{width:26px;height:26px;border-radius:50%;background:var(--kick);color:#000;display:inline-grid;place-items:center;font-size:15px;font-weight:900;flex:none}
+.fd-id .role{color:var(--mute);font:600 15px var(--body);margin-top:6px}
+.fd-id .role b{color:var(--kick)}
+.fd-socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.soc{display:flex;align-items:center;gap:10px;padding:11px 15px 11px 12px;border-radius:12px;font:800 14.5px var(--body);transition:transform .15s,box-shadow .2s}
+.soc .pi{font-size:20px}
+.soc small{display:block;font:600 11.5px var(--mono);opacity:.75}
+.soc:hover{transform:translateY(-2px)}
+.soc.k{background:var(--kick);color:#000}.soc.k:hover{box-shadow:0 10px 30px -8px var(--kick)}
+.soc.t{background:var(--twitch);color:#fff}.soc.t:hover{box-shadow:0 10px 30px -8px var(--twitch)}
+.soc.ig{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5);color:#fff}
+.soc.ig2{background:var(--teal);color:#00201c}
+.fd-about{margin-top:24px;padding:20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.fd-about h4{margin:0 0 8px;font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.fd-about p{margin:0 0 10px;color:#d7d7e2}
+.fd-about p:last-child{margin:0}
+.fd-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;align-content:start}
+.fd-photo{grid-column:1/-1;position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:1170/1100;box-shadow:0 0 0 2px var(--kick),0 30px 70px -30px rgba(83,252,24,.6)}
+.fd-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fd-photo figcaption{position:absolute;left:12px;bottom:12px;display:flex;gap:9px;align-items:center;font:800 14px var(--body);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:7px 12px 7px 7px;border-radius:10px}
+.fd-tile{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/14;cursor:pointer}
+.fd-tile video,.fd-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fd-tile .tl{position:absolute;top:10px;left:10px;z-index:2}
+.fd-tile .cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;font:800 13.5px/1.25 var(--body);text-shadow:0 2px 10px #000}
+.fd-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.8))}
+
+/* ---------- steps + faq ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:24px 20px;border-radius:var(--r);background:rgba(19,19,28,.78);border:1px solid var(--line);backdrop-filter:blur(10px);overflow:hidden}
+.step::before{counter-increment:s;content:"0" counter(s);font:900 54px/1 var(--disp);font-stretch:120%;background:linear-gradient(180deg,var(--c),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:14px}
+.step h3{font:800 18px/1.25 var(--body);letter-spacing:0;font-stretch:100%}
+.step p{color:var(--mute);margin:8px 0 0;font-size:14.5px}
+.step::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.faq{max-width:880px;margin:clamp(50px,6vw,80px) auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:800 18px/1.3 var(--body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 28px/1 var(--body);color:var(--teal);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--mute);max-width:720px}
+
+/* ---------- final CTA ---------- */
+.final{text-align:center;overflow:hidden;padding:clamp(90px,12vw,160px) 0}
+.final .wm{font-size:clamp(56px,12vw,170px);justify-content:center;filter:drop-shadow(0 .05em 0 #000) drop-shadow(0 0 .3em rgba(60,240,220,.45))}
+.final h2{font-size:clamp(30px,4.4vw,54px);margin-top:28px}
+.phone-big{display:inline-flex;align-items:center;gap:14px;margin-top:26px;font:900 clamp(38px,7vw,88px)/1 var(--disp);font-stretch:112%;letter-spacing:-.03em;color:#fff;text-shadow:0 0 40px rgba(83,252,24,.5);transition:color .2s}
+.phone-big:hover{color:var(--kick)}
+.final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.final .fine{margin-top:22px;color:var(--mute);font-size:14px}
+.final-wall{position:absolute;inset:0;display:flex;gap:14px;opacity:.14;z-index:-1;justify-content:center;mask-image:radial-gradient(ellipse at center,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 70%)}
+.final-wall .wall-col{width:180px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:rgba(7,7,12,.92);padding:48px 0 calc(40px + env(safe-area-inset-bottom))}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.ft h5{margin:0 0 12px;font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ft a{display:flex;align-items:center;gap:8px;color:#d5d5df;padding:4px 0;font-size:14.5px}
+.ft a:hover{color:var(--teal)}
+.ft p{color:var(--mute);font-size:14px;margin:12px 0 0;max-width:340px}
+.ft-bot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+.ft-bot a{display:inline;color:var(--mute)}
+
+/* ---------- HUD (gamified XP) ---------- */
+.hud{position:fixed;left:16px;bottom:16px;z-index:45;width:250px;padding:12px 14px;border-radius:14px;background:rgba(12,12,19,.86);border:1px solid var(--line2);backdrop-filter:blur(16px);box-shadow:0 20px 50px -20px #000;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.hud.show{transform:none}
+.hud-top{display:flex;justify-content:space-between;align-items:center;font:800 12.5px var(--body)}
+.hud-top .hlv{display:inline-flex;align-items:center;gap:7px}
+.hud-top .hlv b{background:linear-gradient(135deg,var(--teal),var(--twitch));color:#000;font:900 11px var(--mono);padding:3px 6px;border-radius:5px}
+.hud-top .xp{font:700 11.5px var(--mono);color:var(--mute)}
+.bar{height:8px;border-radius:999px;background:var(--panel3);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--twitch),var(--kick));background-size:200% 100%;animation:gradmove 3s linear infinite;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.hud .hint{margin-top:8px;font:500 12px/1.35 var(--body);color:var(--mute)}
+.hud .hint b{color:var(--kick)}
+.hud.max{border-color:var(--kick);box-shadow:0 0 0 1px var(--kick),0 20px 60px -20px rgba(83,252,24,.6)}
+
+/* toasts */
+.toasts{position:fixed;right:16px;bottom:16px;z-index:46;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:11px;align-items:center;max-width:330px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(14,14,22,.92);border:1px solid var(--line2);backdrop-filter:blur(16px);box-shadow:0 20px 50px -20px #000;animation:toastin .5s cubic-bezier(.2,.9,.2,1.2) both;font:600 13.5px/1.35 var(--body)}
+.toast.out{animation:toastout .4s ease-in both}
+.toast img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none}
+.toast small{display:block;color:var(--mute);font:600 11.5px var(--mono);margin-top:2px}
+.toast.ach{border-color:var(--yellow);box-shadow:0 0 0 1px rgba(255,194,31,.4),0 20px 50px -16px rgba(255,194,31,.45)}
+.toast.ach .tro{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),#ff7a00);font-size:22px;flex:none}
+@keyframes toastin{from{opacity:0;transform:translateX(40px) scale(.95)}}
+@keyframes toastout{to{opacity:0;transform:translateX(40px)}}
+
+/* modals */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,3,7,.72);backdrop-filter:blur(10px)}
+.modal.open{display:flex;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow:auto;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line2);box-shadow:0 40px 120px -20px rgba(145,70,255,.5);animation:pop .4s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.x{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:20px}
+.x:hover{background:rgba(255,255,255,.16)}
+/* quiz */
+.qz-head{padding:22px 24px 0}
+.qz-prog{display:flex;gap:6px;margin-top:14px}
+.qz-prog i{flex:1;height:5px;border-radius:999px;background:var(--panel3);transition:background .3s}
+.qz-prog i.on{background:linear-gradient(90deg,var(--teal),var(--twitch))}
+.qz-xp{font:700 12px var(--mono);color:var(--kick)}
+.qz-step{display:none;padding:18px 24px 24px}
+.qz-step.on{display:block;animation:stepin .35s ease both}
+@keyframes stepin{from{opacity:0;transform:translateX(18px)}}
+.qz-step h3{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:0 0 6px}
+.qz-step>p{color:var(--mute);margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;padding:14px 12px;border-radius:14px;background:var(--panel2);border:1.5px solid var(--line);text-align:left;font:700 14px/1.25 var(--body);transition:all .18s;display:flex;flex-direction:column;gap:8px;min-height:84px}
+.opt .oi{font-size:22px;line-height:1}
+.opt small{font:500 12px/1.3 var(--body);color:var(--mute)}
+.opt:hover{border-color:var(--line2);background:var(--panel3)}
+.opt.on{border-color:var(--teal);background:rgba(60,240,220,.1);box-shadow:0 0 0 3px rgba(60,240,220,.18)}
+.opt.on::after{content:"✓";position:absolute;top:9px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#000;font:900 12px/20px var(--body);text-align:center}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font:700 13px var(--body);color:#cfcfda}
+.fld input,.fld textarea{background:var(--bg2);border:1.5px solid var(--line2);border-radius:12px;color:#fff;padding:13px 14px;font:500 16px var(--body);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.fld input:focus,.fld textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(60,240,220,.2)}
+.fld .err{color:var(--red);font-size:12.5px;display:none}
+.fld.bad .err{display:block}.fld.bad input{border-color:var(--red)}
+.qz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.qz-done{text-align:center}
+.qz-done .big{font-size:56px}
+.sum{text-align:left;margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font:500 14px/1.55 var(--body);color:#d8d8e3}
+.sum b{color:#fff}
+.done-btns{display:grid;gap:10px}
+.done-btns .btn{width:100%}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px}
+/* theater */
+.theater .sheet{max-width:960px;display:grid;grid-template-columns:auto 1fr;background:#000}
+.theater video{height:min(80vh,720px);aspect-ratio:9/16;width:auto;background:#000}
+.th-side{padding:26px 24px;background:var(--panel);display:flex;flex-direction:column;gap:14px;min-width:260px}
+.th-side h3{font-size:26px;font-weight:900}
+.th-side .who{color:var(--teal);font:700 14px var(--mono)}
+.th-side p{color:var(--mute);margin:0}
+/* exit + slide-in */
+.exit .sheet{max-width:520px;text-align:center;padding:30px 26px 26px;background:radial-gradient(circle at 50% 0,rgba(60,240,220,.25),transparent 60%),var(--panel)}
+.exit img.lg{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;box-shadow:0 0 40px rgba(60,240,220,.6)}
+.exit h3{font-size:32px;font-weight:900}
+.exit p{color:var(--mute)}
+.exit .done-btns{margin-top:18px}
+.slidein{position:fixed;right:16px;bottom:16px;z-index:47;width:320px;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);box-shadow:0 30px 80px -20px rgba(145,70,255,.6);transform:translateY(130%);transition:transform .6s cubic-bezier(.2,.9,.25,1.1)}
+.slidein.show{transform:none}
+.slidein .sv{position:relative;height:150px;overflow:hidden}
+.slidein .sv video{width:100%;height:100%;object-fit:cover}
+.slidein .sv .live-pill{position:absolute;top:10px;left:10px}
+.slidein .sb{padding:14px 16px 16px}
+.slidein h4{margin:0;font:900 20px var(--disp);font-stretch:108%}
+.slidein p{margin:6px 0 12px;color:var(--mute);font-size:13.5px}
+.slidein .row{display:flex;gap:8px}
+.slidein .row .btn{flex:1}
+/* mobile bar */
+.mbar{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav-links{display:none}
+  .offers-grid{grid-template-columns:repeat(3,1fr)}
+  .clips{grid-template-columns:repeat(3,1fr)}
+  .work-wrap{grid-template-columns:1fr}
+  .rail{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-right{max-width:820px;width:100%;margin:0 auto}
+  .stage{transform:none;height:560px}
+  .stage:hover{transform:none}
+  .proof-band{grid-template-columns:1fr 1fr}
+}
+@media (max-width:980px){
+  .hero-grid,.ba-grid,.clipshop,.fd-main{grid-template-columns:1fr}
+  .stage{transform:none;height:560px}
+  .stage:hover{transform:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .tst-grid{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .search{display:none}
+  .nav-in{justify-content:space-between}
+}
+@media (max-width:680px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .nav-cta .btn-twitch{display:none}
+  .brand .wm{font-size:18px}
+  .brand img{width:38px;height:38px}
+  .stage{grid-template-columns:1fr;grid-template-rows:1fr 190px;height:640px}
+  .chat{border-left:0;border-top:1px solid var(--line)}
+  .orbit{width:44px;height:44px;font-size:21px;border-radius:12px}
+  .orbit.o2{right:12px;top:-16px}.orbit.o1{left:-8px}.orbit.o3{left:-8px;bottom:36%}.orbit.o4{right:-8px;bottom:38%}
+  .offers-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .box-meta p{display:none}
+  .clips{grid-template-columns:1fr 1fr;gap:10px}
+  .tst-grid{grid-template-columns:1fr}
+  .proof-band{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr 1fr}
+  .menu-list{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .fd-side{grid-template-columns:1fr 1fr}
+  .theater .sheet{grid-template-columns:1fr}
+  .theater video{height:62vh;margin:0 auto}
+  .th-side{min-width:0}
+  .hud{left:10px;right:auto;width:auto;max-width:calc(100% - 20px);bottom:calc(84px + env(safe-area-inset-bottom));padding:8px 11px}
+  .hud .hint{display:none}
+  .hud .bar{width:150px}
+  .toasts{right:10px;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));align-items:stretch}
+  .toast{max-width:none}
+  .slidein{left:10px;right:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,15,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line2)}
+  .mbar .btn{padding:13px 8px;font-size:14px}
+  .hero-wall{grid-template-columns:repeat(4,1fr);opacity:.22}
+  .cloud-facts{gap:18px}
+  .calc .packs{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="is-preview">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!--PREVIEW-->
+<div class="pv-bar">
+  <span class="pv-tag">SITE PREVIEW</span>
+  <span>This is the new <b>ATL LED Clouds</b> website, built by <a class="pv-link" href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a>. Like it? We can make it live.</span>
+  <a class="pv-cta" href="https://calendly.com/armanib2b" target="_blank" rel="noopener">Call Armani to go live →</a>
+</div>
+<!--/PREVIEW-->
+
+<div class="strip" aria-label="Announcements">
+  <div class="track">
+    <span>● Booking now · Atlanta in person + virtual anywhere</span>
+    <span>Call / text <a href="tel:+14049107988" data-call>404-910-7988</a></span>
+    <span>Gaming setups · LED cloud ceilings · Twitch & Kick setups</span>
+    <span>OBS help from $250 · full setups $1,500</span><span>Clip editing from $20</span>
+    <span>IRL LiveU backpack streaming</span>
+    <span>PC builds · OBS · overlays · Stream Deck</span>
+    <span>● Booking now · Atlanta in person + virtual anywhere</span>
+    <span>Call / text <a href="tel:+14049107988" data-call>404-910-7988</a></span>
+    <span>Gaming setups · LED cloud ceilings · Twitch & Kick setups</span>
+    <span>OBS help from $250 · full setups $1,500</span><span>Clip editing from $20</span>
+    <span>IRL LiveU backpack streaming</span>
+    <span>PC builds · OBS · overlays · Stream Deck</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ATL LED Clouds home">
+      <img src="assets/logo-512.png" alt="ATL LED Clouds logo" width="44" height="44">
+      <span class="wm" aria-hidden="true"><span class="a">ATL</span><span class="led"><b class="l">L</b><b class="e">E</b><b class="d">D</b></span><span class="c">CLOUDS</span></span>
+    </a>
+    <form class="search" role="search" onsubmit="event.preventDefault();doSearch(this.q.value)">
+      <input name="q" type="search" placeholder="Search builds — “LED clouds”, “Kick”, “podcast”…" aria-label="Search his builds">
+      <button aria-label="Search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <nav class="nav-links" aria-label="Sections">
+     <a href="#offers">Services</a><a href="#levels">Pricing</a><a href="#work">Builds</a><a href="#clips">Clip editing</a><a href="#founder">Founder</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-twitch btn-sm" data-quiz>Get my setup</button>
+      <a class="btn btn-kick btn-sm" href="tel:+14049107988" data-call><svg class="ico ring" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-wall" id="heroWall" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="eyebrow rv"><i class="dot-live"></i>Booking now · Atlanta + virtual</span>
+      <h1 class="rv d1">If your setup ain't done by <span class="nb"><span class="wm"><span class="a">ATL</span><span class="led"><b class="l">L</b><b class="e">E</b><b class="d">D</b></span><span class="c">CLOUDS</span></span>,</span> it's <span class="no">not done right.</span></h1>
+      <p class="sub rv d2">Gaming setups, <b>LED cloud ceilings</b>, Twitch &amp; Kick streaming setups, IRL rigs and <b>clip editing</b> — built by an Atlanta streamer who's set up streams for <b>Rich Homie Quan, FunnyMarco, Brooklyn &amp; Deshae Frost, RayRay McCloud</b> and more.</p>
+      <div class="hero-ctas rv d3">
+        <button class="btn btn-kick btn-lg btn-shine" data-quiz>⚡ Get my setup now</button>
+        <a class="btn btn-ghost btn-lg" href="tel:+14049107988" data-call><svg class="ico ring" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>404-910-7988</a>
+      </div>
+      <div class="trust rv d3">
+        <div class="avs">
+          <img src="assets/p/C_9OZKeAzlz.jpg" alt=""><img src="assets/p/C9vrXHFAzsx.jpg" alt=""><img src="assets/p/DgCRYJENp5Y.jpg" alt=""><img src="assets/p/DLDXMBHg_fs.jpg" alt=""><img src="assets/p/DcRGHakxeMe.jpg" alt="">
+        </div>
+        <p><b>Creators, artists &amp; athletes</b><br>trust 1X with their streams</p>
+      </div>
+      <div class="plat-mini rv d3" aria-label="Platforms">
+        <span style="color:var(--twitch)" title="Twitch"><svg class="pi pi-twitch" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span>
+        <span style="color:var(--kick)" title="Kick"><svg class="pi pi-kick" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg></span>
+        <span style="color:var(--yt)" title="YouTube"><svg class="pi pi-youtube" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+        <span style="color:#fff" title="TikTok"><svg class="pi pi-tiktok" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+        <span style="color:var(--fb)" title="Facebook Live"><svg class="pi pi-facebook" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span>
+        <span style="color:var(--rumble)" title="Rumble"><svg class="pi pi-rumble" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.4528 13.5458c.8064-.6542.9297-1.8381.2756-2.6445a1.8802 1.8802 0 0 0-.2756-.2756 21.2127 21.2127 0 0 0-4.3121-2.776c-1.066-.51-2.256.2-2.4261 1.414a23.5226 23.5226 0 0 0-.14 5.5021c.116 1.23 1.292 1.964 2.372 1.492a19.6285 19.6285 0 0 0 4.5062-2.704v-.008zm6.9322-5.4002c2.0335 2.228 2.0396 5.637.014 7.8723A26.1487 26.1487 0 0 1 8.2946 23.846c-2.6848.6713-5.4168-.914-6.1662-3.5781-1.524-5.2002-1.3-11.0803.17-16.3045.772-2.744 3.3521-4.4661 6.0102-3.832 4.9242 1.174 9.5443 4.196 13.0764 8.0121v.002z"/></svg></span>
+        <span style="color:#fff" title="OBS Studio"><svg class="pi pi-obsstudio" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,24C5.383,24,0,18.617,0,12S5.383,0,12,0s12,5.383,12,12S18.617,24,12,24z M12,1.109 C5.995,1.109,1.11,5.995,1.11,12C1.11,18.005,5.995,22.89,12,22.89S22.89,18.005,22.89,12C22.89,5.995,18.005,1.109,12,1.109z M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z"/></svg></span>
+        <span style="color:#80f5d2" title="Streamlabs"><svg class="pi pi-streamlabs" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.6878 1.3459a1.365 1.365 0 0 0-.2734.0058c-.528.066-1.0133.1616-1.4843.3086A10.0568 10.0568 0 0 0 .3208 8.2697c-.147.471-.2445.9583-.3105 1.4863-.091.734.431 1.4041 1.166 1.4961.734.091 1.404-.43 1.496-1.164.05-.406.119-.7316.209-1.0196A7.3736 7.3736 0 0 1 7.727 4.221c.288-.09.6145-.157 1.0195-.207.735-.092 1.255-.7631 1.164-1.4981a1.3394 1.3394 0 0 0-1.2226-1.17Zm4.0488 5.2226c-2.629 0-3.9432.0007-4.9472.5117A4.684 4.684 0 0 0 5.7406 9.131c-.512 1.004-.5117 2.3183-.5117 4.9473v4.289c0 1.502-.001 2.2542.291 2.8282.257.505.6679.9149 1.1719 1.1719.574.292 1.326.291 2.828.291h6.9706c2.628 0 3.9442.0012 4.9472-.5098a4.6883 4.6883 0 0 0 2.0507-2.0508c.512-1.004.5117-2.3182.5117-4.9472v-1.0723c0-2.629.0003-3.9433-.5117-4.9473a4.6883 4.6883 0 0 0-2.0507-2.0508c-1.003-.511-2.3193-.5117-4.9472-.5117zm.537 6.7051c.741 0 1.3399.5998 1.3399 1.3398v2.6836c0 .74-.5988 1.3399-1.3398 1.3399-.74 0-1.3418-.5999-1.3418-1.3399v-2.6836c0-.74.6018-1.3398 1.3418-1.3398zm5.3632 0c.74 0 1.3399.5998 1.3399 1.3398v2.6836c0 .74-.5999 1.3399-1.3399 1.3399-.741 0-1.3398-.5999-1.3398-1.3399v-2.6836c0-.74.5989-1.3398 1.3398-1.3398z"/></svg></span>
+      </div>
+    </div>
+
+    <div class="hero-right rv d2">
+      <span class="orbit o1"><svg class="pi pi-twitch" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span>
+      <span class="orbit o2"><svg class="pi pi-kick" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg></span>
+      <span class="orbit o3"><svg class="pi pi-youtube" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+      <span class="orbit o4"><svg class="pi pi-tiktok" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+      <div class="stage">
+        <div class="player" id="player">
+          <div class="bgblur" id="pBlur"></div>
+          <video id="pvA" muted playsinline preload="auto"></video>
+          <video id="pvB" muted playsinline preload="auto"></video>
+          <div class="p-top"><span class="live-pill"><i></i>Live</span><span class="vc">ATL LED Clouds · building now</span></div>
+          <div class="p-bot">
+            <div class="cap"><b id="pTitle">—</b><span id="pWho">—</span></div>
+            <button class="p-btn" id="pMute" aria-label="Turn sound on"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg></button>
+            <button class="p-btn" id="pNext" aria-label="Next build"><svg class="ico" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4zM19 5v14"/></svg></button>
+          </div>
+          <div class="p-prog" id="pProg"></div>
+        </div>
+        <aside class="chat" aria-label="Client shout-outs">
+          <div class="chat-h">Stream chat <small>real words · real clients</small></div>
+          <div class="chat-body" id="chat"></div>
+          <div class="chat-in" data-quiz>Send a message to book… <b>Chat</b></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORMS ================= -->
+<div class="plats">
+  <div class="lbl">Set up on every platform · built with the pro tools</div>
+  <div class="plat-track" id="platTrack">
+    <span class="plat" style="color:var(--twitch)"><svg class="pi pi-twitch" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg><span style="color:#fff">Twitch</span></span>
+    <span class="plat" style="color:var(--kick)"><svg class="pi pi-kick" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg><span style="color:#fff">Kick</span></span>
+    <span class="plat" style="color:var(--yt)"><svg class="pi pi-youtube" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span style="color:#fff">YouTube</span></span>
+    <span class="plat" style="color:var(--tt1)"><svg class="pi pi-tiktok" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span style="color:#fff">TikTok Live</span></span>
+    <span class="plat" style="color:var(--fb)"><svg class="pi pi-facebook" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span style="color:#fff">Facebook Live</span></span>
+    <span class="plat" style="color:var(--rumble)"><svg class="pi pi-rumble" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.4528 13.5458c.8064-.6542.9297-1.8381.2756-2.6445a1.8802 1.8802 0 0 0-.2756-.2756 21.2127 21.2127 0 0 0-4.3121-2.776c-1.066-.51-2.256.2-2.4261 1.414a23.5226 23.5226 0 0 0-.14 5.5021c.116 1.23 1.292 1.964 2.372 1.492a19.6285 19.6285 0 0 0 4.5062-2.704v-.008zm6.9322-5.4002c2.0335 2.228 2.0396 5.637.014 7.8723A26.1487 26.1487 0 0 1 8.2946 23.846c-2.6848.6713-5.4168-.914-6.1662-3.5781-1.524-5.2002-1.3-11.0803.17-16.3045.772-2.744 3.3521-4.4661 6.0102-3.832 4.9242 1.174 9.5443 4.196 13.0764 8.0121v.002z"/></svg><span style="color:#fff">Rumble</span></span>
+    <span class="plat" style="color:#e2e2ee"><svg class="pi pi-obsstudio" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,24C5.383,24,0,18.617,0,12S5.383,0,12,0s12,5.383,12,12S18.617,24,12,24z M12,1.109 C5.995,1.109,1.11,5.995,1.11,12C1.11,18.005,5.995,22.89,12,22.89S22.89,18.005,22.89,12C22.89,5.995,18.005,1.109,12,1.109z M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z"/></svg><span style="color:#fff">OBS Studio</span></span>
+    <span class="plat" style="color:#80f5d2"><svg class="pi pi-streamlabs" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.6878 1.3459a1.365 1.365 0 0 0-.2734.0058c-.528.066-1.0133.1616-1.4843.3086A10.0568 10.0568 0 0 0 .3208 8.2697c-.147.471-.2445.9583-.3105 1.4863-.091.734.431 1.4041 1.166 1.4961.734.091 1.404-.43 1.496-1.164.05-.406.119-.7316.209-1.0196A7.3736 7.3736 0 0 1 7.727 4.221c.288-.09.6145-.157 1.0195-.207.735-.092 1.255-.7631 1.164-1.4981a1.3394 1.3394 0 0 0-1.2226-1.17Zm4.0488 5.2226c-2.629 0-3.9432.0007-4.9472.5117A4.684 4.684 0 0 0 5.7406 9.131c-.512 1.004-.5117 2.3183-.5117 4.9473v4.289c0 1.502-.001 2.2542.291 2.8282.257.505.6679.9149 1.1719 1.1719.574.292 1.326.291 2.828.291h6.9706c2.628 0 3.9442.0012 4.9472-.5098a4.6883 4.6883 0 0 0 2.0507-2.0508c.512-1.004.5117-2.3182.5117-4.9472v-1.0723c0-2.629.0003-3.9433-.5117-4.9473a4.6883 4.6883 0 0 0-2.0507-2.0508c-1.003-.511-2.3193-.5117-4.9472-.5117zm.537 6.7051c.741 0 1.3399.5998 1.3399 1.3398v2.6836c0 .74-.5988 1.3399-1.3398 1.3399-.74 0-1.3418-.5999-1.3418-1.3399v-2.6836c0-.74.6018-1.3398 1.3418-1.3398zm5.3632 0c.74 0 1.3399.5998 1.3399 1.3398v2.6836c0 .74-.5999 1.3399-1.3399 1.3399-.741 0-1.3398-.5999-1.3398-1.3399v-2.6836c0-.74.5989-1.3398 1.3398-1.3398z"/></svg><span style="color:#fff">Streamlabs</span></span>
+    <span class="plat" style="color:#cfd8ff"><svg class="pi pi-elgato" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m13.8818 8.3964.0261.0196 9.9494 5.7172c-.4884 2.729-1.9196 5.2223-4.0384 7.0253A11.9262 11.9262 0 0 1 12.097 24c-3.1925 0-6.1939-1.2477-8.4527-3.5144C1.3868 18.2188.1427 15.2044.1427 12c0-3.2042 1.244-6.2187 3.5015-8.4854C5.9019 1.248 8.9032 0 12.097 0c2.4394 0 4.7847.7333 6.783 2.1187 1.9526 1.354 3.4466 3.2357 4.3227 5.4422.1112.2829.2149.5736.3051.8657l-2.1255 1.2359a9.4924 9.4924 0 0 0-.2619-.8694c-1.354-3.8303-4.9813-6.4048-9.0237-6.4048C6.8171 2.3883 2.522 6.7005 2.522 12c0 5.2995 4.295 9.6115 9.5748 9.6115 2.052 0 4.0084-.6442 5.6596-1.8647 1.6172-1.1955 2.8036-2.8337 3.4309-4.7364l.0065-.0419L9.5906 8.3048v7.2256l4.0004-2.3138 2.06 1.1811-5.9962 3.4688-2.12-1.2126V7.1943l2.1174-1.2245 4.2309 2.4279-.0013-.0013"/></svg><span style="color:#fff">Elgato · Stream Deck</span></span>
+    <span class="plat" style="color:#4d8cff"><svg class="pi pi-playstation" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg><span style="color:#fff">PlayStation</span></span>
+    <span class="plat" style="color:#7c8cff"><svg class="pi pi-discord" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span style="color:#fff">Discord</span></span>
+    <span class="plat" style="color:#f5f5f7"><svg class="pi pi-apple" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span style="color:#fff">Mac M2–M5</span></span>
+  </div>
+  <div class="names"><div class="names-track" id="names"></div></div>
+</div>
+
+<!-- ================= OFFERS ================= -->
+<section id="offers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Browse · everything he builds</span>
+        <h2 class="rv d1">Pick your <span class="grad">upgrade.</span></h2>
+        <p class="lede rv d2">Eleven ways to level up — from a full room build to a single stream fix. Tap any one and you'll be talking to 1X in under a minute.</p>
+      </div>
+      <a class="btn btn-ghost rv d2" href="tel:+14049107988" data-call>Not sure? Call &amp; ask →</a>
+    </div>
+    <div class="offers-grid" id="offers-grid"></div>
+  </div>
+</section>
+
+<!-- ================= LEVELS (pricing) ================= -->
+<section id="levels">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv" style="color:var(--yellow);border-color:rgba(255,194,31,.35);background:rgba(255,194,31,.08)">🎮 Choose your level</span>
+        <h2 class="rv d1">Every setup is custom. <span class="grad">Here's where it starts.</span></h2>
+        <p class="lede rv d2">No two rooms are the same, so 1X builds around your space, your gear and your budget. These are starting points — call and he'll build out the right plan with you.</p>
+      </div>
+    </div>
+    <div class="lv-grid">
+      <article class="lv rv" style="--c:var(--teal)">
+        <div class="lv-top"><span class="lv-n">LV 1</span><span class="lv-ic">🛠</span></div>
+        <h3>OBS Help</h3>
+        <div class="lv-p"><small>starting at</small>$250</div>
+        <p>Your stream's already there — it just isn't right. Scenes, audio, alerts, quality and glitches fixed.</p>
+        <ul><li>OBS / Streamlabs tune-up</li><li>Audio + camera dialed in</li><li>In person or virtual</li></ul>
+        <button class="btn btn-ghost" data-quiz="stream">Fix my stream</button>
+      </article>
+      <article class="lv rv d1" style="--c:var(--twitch)">
+        <div class="lv-top"><span class="lv-n">LV 2</span><span class="lv-ic">🔴</span></div>
+        <h3>Streaming Setup</h3>
+        <div class="lv-p"><small>typically</small>$500–$1,000</div>
+        <p>Go from zero to live. Your platforms, software, capture and Stream Deck set up the right way.</p>
+        <ul><li>Twitch · Kick · YouTube · TikTok</li><li>Overlays, alerts, multistream</li><li>Elgato + Stream Deck</li></ul>
+        <button class="btn btn-twitch" data-quiz="stream">Get me live</button>
+      </article>
+      <article class="lv lv-hot rv d2" style="--c:var(--kick)">
+        <span class="lv-flag">The full experience</span>
+        <div class="lv-top"><span class="lv-n">LV 3</span><span class="lv-ic">🏆</span></div>
+        <h3>Full Setup</h3>
+        <div class="lv-p"><small>one price · the whole room</small>$1,500</div>
+        <p>The whole room — table, chair and all. Built, wired, lit and streaming before he leaves.</p>
+        <ul><li>Desk, chair, monitors placed</li><li>PC + streaming fully set up</li><li>Shop the gear together</li></ul>
+        <button class="btn btn-kick btn-shine" data-quiz="setup">Build my room</button>
+      </article>
+      <article class="lv rv d3" style="--c:var(--yellow)">
+        <div class="lv-top"><span class="lv-n">BOSS</span><span class="lv-ic">👑</span></div>
+        <h3>Custom Build</h3>
+        <div class="lv-p"><small>built around you</small>Let's talk</div>
+        <p>LED cloud ceilings, studios, podcast rooms, IRL rigs, creator houses — anything bigger than a room.</p>
+        <ul><li>LED clouds · priced by ceiling</li><li>Studios + podcast sets</li><li>Clips &amp; editing add-ons</li></ul>
+        <a class="btn btn-ghost" href="tel:+14049107988" data-call>Call to build it out</a>
+      </article>
+    </div>
+    <p class="lv-note rv">Not sure which level fits? Call 404-910-7988 and he'll tell you straight. Clip packs start at $20.</p>
+  </div>
+</section>
+
+<!-- ================= LED CLOUDS ================= -->
+<section class="clouds" id="clouds">
+  <div class="clouds-in">
+    <div class="clouds-vid"><video id="cloudVid" muted loop playsinline preload="none" data-src="assets/v/C6w6YZ7gCCv.mp4" poster="assets/p/C6w6YZ7gCCv.jpg" data-auto></video></div>
+    <div class="flash" id="flash"></div>
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow rv">⛈ The signature build</span>
+        <h2 class="rv d1">LED cloud ceilings that <span class="grad">light up the room.</span></h2>
+        <p class="lede rv d2">It's the name on the door. Real cloud ceilings with color and lightning effects — for gaming rooms, bedrooms, studios and podcast sets. Price depends on how big the ceiling is.</p>
+        <div class="swatches rv d2" id="swatches" role="group" aria-label="Preview cloud colors">
+          <button class="sw on" style="--c:#9146ff" data-h="0" aria-label="Purple"></button>
+          <button class="sw" style="--c:#3cf0dc" data-h="-95" aria-label="Teal"></button>
+          <button class="sw" style="--c:#ff3b47" data-h="105" aria-label="Red"></button>
+          <button class="sw" style="--c:#ffc21f" data-h="160" aria-label="Gold"></button>
+          <button class="sw" style="--c:#53fc18" data-h="-150" aria-label="Green"></button>
+          <button class="sw storm" data-h="storm" aria-label="Color storm"></button>
+        </div>
+        <div class="sw-l rv d2">↑ tap a color — that's the actual cloud ceiling changing</div>
+        <div class="rv d3" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+          <button class="btn btn-teal btn-lg" data-quiz="clouds">☁️ Get my clouds quoted</button>
+          <button class="btn btn-ghost btn-lg" id="boltBtn">⚡ Strike lightning</button>
+        </div>
+        <div class="cloud-facts rv d3">
+          <div><b>Any room</b>bedroom · gaming · studio</div>
+          <div><b>RGB + lightning</b>color effects</div>
+          <div><b>Priced by size</b>of your ceiling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Receipts · straight from his Instagram</span>
+        <h2 class="rv d1">Channels he's <span class="grad">already built.</span></h2>
+        <p class="lede rv d2">Every clip here is a real job. Hover to watch, tap to open it big with sound.</p>
+      </div>
+    </div>
+    <div class="work-wrap">
+      <aside class="rail" aria-label="Clients">
+        <h4>Built channels</h4>
+        <div id="rail"></div>
+      </aside>
+      <div>
+        <div class="filters" id="filters" role="tablist"></div>
+        <div class="clips" id="clipsGrid"></div>
+        <div class="more-row"><button class="btn btn-ghost" id="moreBtn">Show more builds</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section id="ba">
+  <div class="wrap ba-grid">
+    <div>
+      <span class="eyebrow rv">Before → after · FunnyMarco</span>
+      <h2 class="rv d1">Same room. <span class="grad">New world.</span></h2>
+      <p class="lede rv d2">Drag the slider. That's FunnyMarco's room before 1X touched it — and the gaming setup he walked away with.</p>
+      <ul class="ba-points">
+        <li class="rv d1"><span class="n">01</span><div><b>We shop together</b><span>“We going go to the store together and get everything — don't worry about it, just book me.”</span></div></li>
+        <li class="rv d2"><span class="n">02</span><div><b>He builds, wires and lights it</b><span>Desk, monitors, chair, PC, lighting — cable-managed and dialed in.</span></div></li>
+        <li class="rv d3"><span class="n">03</span><div><b>You go live the same day</b><span>OBS, overlays, alerts and your platforms connected before he leaves.</span></div></li>
+      </ul>
+      <div class="rv d3" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-kick btn-lg" data-quiz="setup">Build my room</button><a class="btn btn-ghost btn-lg" href="tel:+14049107988" data-call>Call 404-910-7988</a></div>
+    </div>
+    <div class="ba rv d2" id="ba" style="--x:50%">
+      <video class="before" muted loop playsinline preload="none" data-src="assets/v/C9vrAjaALgB.mp4" poster="assets/p/C9vrAjaALgB.jpg" data-auto></video>
+      <video class="after" muted loop playsinline preload="none" data-src="assets/v/C9vrXHFAzsx.mp4" poster="assets/p/C9vrXHFAzsx.jpg" data-auto></video>
+      <span class="lb b">BEFORE</span><span class="lb a">AFTER</span>
+      <div class="handle"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Before and after slider">
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="love">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Clips · in their own words</span>
+        <h2 class="rv d1">Don't take his word. <span class="grad">Take theirs.</span></h2>
+        <p class="lede rv d2">Recorded on the spot, after the setup was done. Tap to hear it.</p>
+      </div>
+    </div>
+    <div class="tst-grid" id="tstGrid"></div>
+    <div class="proof-band" id="proofBand"></div>
+  </div>
+</section>
+
+<!-- ================= CLIP EDITING ================= -->
+<section id="clips">
+  <div class="wrap clipshop">
+    <div>
+      <span class="eyebrow rv" style="color:var(--tt1);border-color:rgba(37,244,238,.35);background:rgba(37,244,238,.08)">✂ Clip editing for streamers</span>
+      <h2 class="rv d1">Your stream, cut into <span class="grad">clips that travel.</span></h2>
+      <p class="lede rv d2">You stream. The clipper team turns your best moments into TikToks, Shorts and Reels — so new people find you while you sleep. Plus full video editing when you need it.</p>
+      <div class="menu-list">
+        <div class="rv d1"><i style="background:var(--tt2)"></i>Stream clips · TikTok edits</div>
+        <div class="rv d1"><i style="background:var(--yt)"></i>YouTube video editing</div>
+        <div class="rv d2"><i style="background:var(--twitch)"></i>20vs1 clips</div>
+        <div class="rv d2"><i style="background:var(--yellow)"></i>Thumbnails</div>
+        <div class="rv d3"><i style="background:var(--teal)"></i>Flyers + social media promo</div>
+        <div class="rv d3"><i style="background:var(--kick)"></i>Streaming overlays</div>
+      </div>
+    </div>
+    <div class="calc rv d2">
+      <div class="lbl">Build your clip pack</div>
+      <div class="big"><span class="n" id="cN">20</span><span class="u">clips</span></div>
+      <div class="pr"><span class="p" id="cP">$75</span><span class="pc" id="cPer">$3.75 / clip</span></div>
+      <input class="range" id="cR" type="range" min="0" max="10" step="1" value="2" aria-label="Number of clips">
+      <div class="ticks" id="cT"></div>
+      <div class="packs" id="cPacks"></div>
+      <button class="btn btn-kick btn-lg btn-shine" style="width:100%" id="cGo">Order 20 clips — $75</button>
+      <p class="note" style="text-align:center">Prices from his page. Text or call to lock in your pack.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOUNDER ================= -->
+<section id="founder">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv" style="color:var(--kick);border-color:rgba(83,252,24,.35);background:rgba(83,252,24,.08)"><i class="dot-live" style="background:var(--kick)"></i>Meet the founder</span>
+        <h2 class="rv d1">Built by a streamer, <span class="grad">for streamers.</span></h2>
+      </div>
+    </div>
+    <div class="fd rv d1">
+      <div class="fd-banner"><img src="assets/p/DNPmsPxgmn4.jpg" alt=""><span class="wm bw" aria-hidden="true"><span class="a">ATL</span><span class="led"><b class="l">L</b><b class="e">E</b><b class="d">D</b></span><span class="c">CLOUDS</span></span></div>
+      <div class="fd-main">
+        <div>
+          <div class="fd-id">
+            <div class="fd-av"><img src="assets/founder-face.jpg" alt="1xsboy, founder of ATL LED Clouds"></div>
+            <div>
+              <h2>1xsboy <span class="vf-k" aria-label="Verified founder">✓</span></h2>
+              <div class="role"><b>Founder, ATL LED Clouds</b> · aka 1xTheTechMan · Creator / streamer · Atlanta, GA</div>
+            </div>
+          </div>
+          <div class="fd-socials">
+            <a class="soc k" href="https://kick.com/1xsboy" target="_blank" rel="noopener"><svg class="pi pi-kick" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg><span>Follow on Kick<small>kick.com/1xsboy</small></span></a>
+            <a class="soc t" href="https://www.twitch.tv/1xsboy_" target="_blank" rel="noopener"><svg class="pi pi-twitch" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg><span>Follow on Twitch<small>twitch.tv/1xsboy_</small></span></a>
+            <a class="soc ig" href="https://www.instagram.com/1xsboylive/" target="_blank" rel="noopener"><svg class="pi pi-instagram" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>His Instagram<small>@1xsboylive</small></span></a>
+            <a class="soc ig2" href="https://www.instagram.com/atled_clouds/" target="_blank" rel="noopener"><svg class="pi pi-instagram" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>ATL LED Clouds<small>@atled_clouds</small></span></a>
+          </div>
+          <div class="fd-about">
+            <h4>About</h4>
+            <p>Before he built anybody else's setup, he built his own. <b>1X streams on Kick and Twitch himself</b> — so your setup is built by someone who actually goes live, not an installer reading a manual.</p>
+            <p>That's how he ended up teaching <b>Rich Homie Quan</b> OBS and Streamlabs for his first stream, getting <b>Spice</b> live on Twitch, running an IRL stream from <b>Mike WiLL Made-It's</b> studio, and building rooms for creators all over Atlanta.</p>
+            <p>His rule is in his bio: <b>if your setup is not done by ATL LED Clouds, it's not done right.</b></p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+            <a class="btn btn-kick btn-lg" href="tel:+14049107988" data-call>Call 1X · 404-910-7988</a>
+            <a class="btn btn-ghost btn-lg" href="sms:+14049107988?&body=Hey%201X%2C%20I%20saw%20your%20website%20and%20I%20want%20my%20setup%20done." data-text>Text him</a>
+          </div>
+        </div>
+        <div class="fd-side">
+          <figure class="fd-photo"><img src="assets/founder.jpg" alt="1xsboy at his streaming setup" loading="lazy"><figcaption><span class="live-pill"><i></i>Founder</span>1X in his own setup</figcaption></figure>
+          <div class="fd-tile" data-open="DgYD6kAtbM7"><video muted loop playsinline preload="none" data-src="assets/v/DgYD6kAtbM7.mp4" poster="assets/p/DgYD6kAtbM7.jpg" data-auto></video><span class="tl live-pill"><i></i>Kick · Twitch</span><span class="cap">“Everything coming together” — his own stream setup</span></div>
+          <div class="fd-tile" data-open="C_9OZKeAzlz"><video muted loop playsinline preload="none" data-src="assets/v/C_9OZKeAzlz.mp4" poster="assets/p/C_9OZKeAzlz.jpg" data-auto></video><span class="tl built-pill">✓ Built</span><span class="cap">First stream with Rich Homie Quan · rest easy, Quan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS + FAQ ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">How it works</span>
+        <h2 class="rv d1">From “I wanna stream” <span class="grad">to live.</span></h2>
+      </div>
+      <button class="btn btn-twitch rv d2" data-quiz>Start — takes 30 seconds</button>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--c:var(--teal)"><h3>Call, text or tap “Get my setup”</h3><p>Tell 1X what you want — room, clouds, stream fix or clips. 404-910-7988.</p></div>
+      <div class="step rv d1" style="--c:var(--twitch)"><h3>Plan it &amp; shop together</h3><p>No guessing on gear. You go to the store together and get exactly what your setup needs.</p></div>
+      <div class="step rv d2" style="--c:var(--kick)"><h3>He builds &amp; wires it</h3><p>Desk, PC, lights, clouds, capture, Stream Deck, OBS, overlays — tested before he leaves.</p></div>
+      <div class="step rv d3" style="--c:var(--tt2)"><h3>You go live</h3><p>Twitch, Kick, YouTube, TikTok — even two at once. Then grow it with clip packs.</p></div>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Do you come to me?</summary><p>Yes — in the Atlanta area he's mobile and comes to your room, studio or office. Outside Atlanta, he sets you up virtually, any state.</p></details>
+      <details class="rv"><summary>How much do LED cloud ceilings cost?</summary><p>It depends on how big the ceiling is. Call or text 404-910-7988 with your room size (a photo helps) and he'll quote you.</p></details>
+      <details class="rv"><summary>I don't have any gear yet. Can you still help?</summary><p>That's the best time to call. You go to the store together and get everything you need — no wasted money on the wrong stuff.</p></details>
+      <details class="rv"><summary>Can I stream to more than one platform?</summary><p>Yes. He's set people up live on TikTok and Twitch at the same time, plus Kick, YouTube, Facebook and more.</p></details>
+      <details class="rv"><summary>Can you stream from a Mac or a console?</summary><p>Yes — new-generation Macs (M2, M3, M4, M5), PlayStation and Xbox through Elgato capture cards, and Stream Deck setups.</p></details>
+      <details class="rv"><summary>What about streaming outside — IRL?</summary><p>Book the LiveU backpack for IRL streaming: strong data, good battery, stream from anywhere. It's been used for a stream from Mike WiLL Made-It's studio.</p></details>
+      <details class="rv"><summary>How do clip packs work?</summary><p>Pick a pack (5 clips $20 up to 100 clips $250), send your stream VODs, and the clipper team cuts them for TikTok, Shorts and Reels.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" id="book">
+  <div class="final-wall" id="finalWall" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow rv"><i class="dot-live"></i>Booking is open right now</span>
+    <div class="rv d1" style="margin-top:26px"><span class="wm"><span class="a">ATL</span><span class="led"><b class="l">L</b><b class="e">E</b><b class="d">D</b></span><span class="c">CLOUDS</span></span></div>
+    <h2 class="rv d2">Your setup is one call away.</h2>
+    <a class="phone-big rv d2" href="tel:+14049107988" data-call>404-910-7988</a>
+    <div class="row rv d3">
+      <a class="btn btn-kick btn-lg btn-shine" href="tel:+14049107988" data-call><svg class="ico ring" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+      <a class="btn btn-twitch btn-lg" href="sms:+14049107988?&body=Hey%201X%2C%20I%20saw%20your%20website%20and%20I%20want%20my%20setup%20done." data-text>Text 1X</a>
+      <button class="btn btn-ghost btn-lg" data-quiz>Get my setup</button>
+      <a class="btn btn-ghost btn-lg" href="https://book.housecallpro.com/book/Atledclouds/b29cbec80cc848f0b7b613f8bde4354e?v2=true" target="_blank" rel="noopener" data-book>Book online</a>
+    </div>
+    <p class="fine rv d3">Atlanta, GA · mobile in metro Atlanta · virtual setups in any state</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="brand" href="#top" style="padding:0"><img src="assets/logo-512.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:50%"><span class="wm" style="font-size:22px"><span class="a">ATL</span><span class="led"><b class="l">L</b><b class="e">E</b><b class="d">D</b></span><span class="c">CLOUDS</span></span></a>
+        <p>Gaming setups, LED cloud ceilings, streaming setups and clip editing. If your setup is not done by ATL LED Clouds, it's not done right.</p>
+      </div>
+      <div><h5>Book</h5>
+        <a href="tel:+14049107988" data-call>📞 404-910-7988</a>
+        <a href="sms:+14049107988" data-text>💬 Text us</a>
+        <a href="https://book.housecallpro.com/book/Atledclouds/b29cbec80cc848f0b7b613f8bde4354e?v2=true" target="_blank" rel="noopener" data-book>🗓 Book online</a>
+        <a href="#" data-quiz>⚡ Get my setup</a>
+      </div>
+      <div><h5>Services</h5>
+        <a href="#offers">Gaming setups</a><a href="#clouds">LED cloud ceilings</a><a href="#offers">Streaming &amp; OBS</a><a href="#clips">Clip editing</a><a href="#offers">IRL streaming</a>
+      </div>
+      <div><h5>Follow</h5>
+        <a href="https://www.instagram.com/atled_clouds/" target="_blank" rel="noopener"><svg class="pi pi-instagram" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg> @atled_clouds</a>
+        <a href="https://www.instagram.com/1xsboylive/" target="_blank" rel="noopener"><svg class="pi pi-instagram" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg> @1xsboylive</a>
+        <a href="https://kick.com/1xsboy" target="_blank" rel="noopener"><svg class="pi pi-kick" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg> kick.com/1xsboy</a>
+        <a href="https://www.twitch.tv/1xsboy_" target="_blank" rel="noopener"><svg class="pi pi-twitch" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg> twitch.tv/1xsboy_</a>
+      </div>
+    </div>
+    <div class="ft-bot"><span>© 2026 ATL LED Clouds · Atlanta, GA</span><span>Website by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span></div>
+  </div>
+</footer>
+
+<!-- HUD / toasts / bars -->
+<div class="hud" id="hud" data-quiz title="Your setup XP">
+  <div class="hud-top"><span class="hlv"><b id="hudLv">LV 1</b><span id="hudName">Viewer</span></span><span class="xp" id="hudXp">0 XP</span></div>
+  <div class="bar"><i id="hudBar"></i></div>
+  <div class="hint" id="hudHint">Explore the site to earn XP. <b>Max level</b> unlocks your setup.</div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="mbar">
+  <a class="btn btn-kick" href="tel:+14049107988" data-call>📞 Call</a>
+  <a class="btn btn-ghost" href="sms:+14049107988?&body=Hey%201X%2C%20I%20saw%20your%20website%20and%20I%20want%20my%20setup%20done." data-text>💬 Text</a>
+  <button class="btn btn-twitch" data-quiz>⚡ Get setup</button>
+</div>
+
+<div class="slidein" id="slidein" role="dialog" aria-label="Get your setup">
+  <button class="x" id="siX" aria-label="Close">×</button>
+  <div class="sv"><video muted loop playsinline preload="none" data-src="assets/v/DNPmsPxgmn4.mp4" poster="assets/p/DNPmsPxgmn4.jpg"></video><span class="live-pill"><i></i>Booking now</span></div>
+  <div class="sb"><h4>Get your setup now</h4><p>Rooms, clouds, streams, clips. Tell 1X what you want — he'll hit you back.</p>
+    <div class="row"><a class="btn btn-kick btn-sm" href="tel:+14049107988" data-call>Call now</a><button class="btn btn-twitch btn-sm" data-quiz>Get my setup</button></div></div>
+</div>
+
+<!-- QUIZ -->
+<div class="modal" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qzT">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="qz-head">
+      <span class="eyebrow" id="qzT">⚡ Build your loadout</span> <span class="qz-xp" id="qzXp"></span>
+      <div class="qz-prog" id="qzProg"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="qz-step on" data-s="1">
+      <h3>What are we building?</h3><p>Pick everything you want. More picks = more XP.</p>
+      <div class="opts" id="qzSvc"></div>
+      <div class="qz-nav"><span></span><button class="btn btn-kick" data-next>Next →</button></div>
+    </div>
+    <div class="qz-step" data-s="2">
+      <h3>Where do you stream?</h3><p>Or where you want to start.</p>
+      <div class="opts" id="qzPlat"></div>
+      <div class="qz-nav"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-kick" data-next>Next →</button></div>
+    </div>
+    <div class="qz-step" data-s="3">
+      <h3>Where &amp; when?</h3><p>1X is mobile in Atlanta and works virtually everywhere else.</p>
+      <div class="opts two" id="qzWhere"></div>
+      <div class="opts" id="qzWhen" style="margin-top:10px"></div>
+      <div class="qz-nav"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-kick" data-next>Next →</button></div>
+    </div>
+    <div class="qz-step" data-s="4">
+      <h3>Where should 1X hit you?</h3><p>He'll call or text you back about your setup.</p>
+      <div class="fld" id="fName"><label for="qName">Your name</label><input id="qName" autocomplete="name" placeholder="First name"><span class="err">Add your name</span></div>
+      <div class="fld" id="fPhone"><label for="qPhone">Phone number</label><input id="qPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(404) 555-0123"><span class="err">Add a 10-digit phone number</span></div>
+      <div class="fld"><label for="qIg">Instagram / Twitch / Kick handle <span style="color:var(--dim)">(optional)</span></label><input id="qIg" placeholder="@yourname"></div>
+      <div class="fld"><label for="qNote">Anything else? <span style="color:var(--dim)">(optional)</span></label><textarea id="qNote" rows="2" placeholder="Room size, gear you have, budget…"></textarea></div>
+      <div class="qz-nav"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-kick btn-shine" id="qzSubmit">Lock it in ⚡</button></div>
+    </div>
+    <div class="qz-step qz-done" data-s="5">
+      <div class="big">🏆</div>
+      <h3>Loadout locked in!</h3>
+      <p>Last step: send it to 1X. One tap and your request lands right on his phone.</p>
+      <div class="sum" id="qzSum"></div>
+      <div class="done-btns">
+        <a class="btn btn-kick btn-lg btn-shine" id="qzSms" href="#" data-text>💬 Text my request to 1X</a>
+        <a class="btn btn-twitch btn-lg" href="tel:+14049107988" data-call>📞 Call 404-910-7988 now</a>
+        <a class="btn btn-ghost" href="https://book.housecallpro.com/book/Atledclouds/b29cbec80cc848f0b7b613f8bde4354e?v2=true" target="_blank" rel="noopener" data-book>🗓 Book online instead</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THEATER -->
+<div class="modal theater" id="theater" role="dialog" aria-modal="true" aria-label="Watch build">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <video id="thV" controls playsinline></video>
+    <div class="th-side">
+      <span class="built-pill" style="align-self:flex-start">✓ Built by ATL LED Clouds</span>
+      <h3 id="thT"></h3><div class="who" id="thW"></div><p id="thD"></p>
+      <div style="flex:1"></div>
+      <button class="btn btn-kick btn-lg" id="thGo">Get a setup like this</button>
+      <a class="btn btn-ghost" href="tel:+14049107988" data-call>Call 404-910-7988</a>
+    </div>
+  </div>
+</div>
+
+<!-- EXIT -->
+<div class="modal exit" id="exit" role="dialog" aria-modal="true" aria-label="Before you go">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <img class="lg" src="assets/logo-512.png" alt="">
+    <h3>Wait — don't leave your setup half done.</h3>
+    <p>Takes 30 seconds to tell 1X what you want. He'll hit you back.</p>
+    <div class="done-btns">
+      <button class="btn btn-kick btn-lg" data-quiz>⚡ Get my setup now</button>
+      <a class="btn btn-twitch btn-lg" href="tel:+14049107988" data-call>📞 Call 404-910-7988</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+const CFG={
+  tel:'+14049107988', phone:'404-910-7988',
+  book:'https://book.housecallpro.com/book/Atledclouds/b29cbec80cc848f0b7b613f8bde4354e?v2=true',
+  leadWebhook:'' /* optional: paste a form endpoint (Formspree, Zapier, etc.) to also save every lead */
+};
+const V=id=>`assets/v/${id}.mp4`, P=id=>`assets/p/${id}.jpg`, I=id=>`assets/img/${id}.jpg`;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+
+/* platform mini icons (cloned from inline svgs) */
+const PICON={};
+$$('#platTrack .plat').forEach(p=>{const s=p.querySelector('svg');const n=[...s.classList].find(c=>c.startsWith('pi-')).slice(3);PICON[n]=s.outerHTML});
+const PCOL={twitch:'#9146ff',kick:'#53fc18',youtube:'#ff0033',tiktok:'#000',facebook:'#1877f2',rumble:'#85c742'};
+const PFG={kick:'#000'};
+
+/* ============ DATA (all from @atled_clouds) ============ */
+const SVC=[
+ {k:'setup',n:'Full Gaming Setups',art:P('C9vrXHFAzsx'),tone:'#9146ff',badge:'Most complete',i:'🎮',d:'We go to the store together, pick everything, then 1X builds, wires and lights it.',tags:['Table · chair · all','PC'],price:'$1,500'},
+ {k:'clouds',n:'LED Cloud Ceilings',art:I('C9iVfbiJDzf'),tone:'#3cf0dc',badge:'Signature',i:'☁️',d:'The ceiling the business is named after. Color + lightning effects, priced by ceiling size.',tags:['RGB','Lightning FX'],price:'Priced by size'},
+ {k:'stream',n:'Streaming Setup',art:P('DNPmsPxgmn4'),tone:'#53fc18',badge:'Start here',i:'🔴',d:'Twitch, Kick, YouTube, TikTok, Facebook — even two at once. Scenes, audio and alerts done right.',tags:['OBS','Streamlabs','Multistream'],price:'$500–$1,000'},
+ {k:'overlays',n:'Overlays & Stream Graphics',art:I('C2HkMaqAsqq'),tone:'#b98cff',i:'🎨',d:'Starting-soon screens, overlays, alerts and social tags that match your brand.',tags:['Twitch','Kick'],price:'Custom'},
+ {k:'elgato',n:'Elgato · Capture · Stream Deck',art:P('DMkEDvwAaVa'),tone:'#4cc3ff',i:'🎛',d:'Console streaming with capture cards, plus Stream Deck buttons mapped and working.',tags:['PS5 · Xbox','Stream Deck'],price:'OBS help from $250'},
+ {k:'irl',n:'IRL Streaming Backpack',art:P('DPXwJ-JAGDd'),tone:'#ff3b47',badge:'New',i:'🎒',d:'Book the LiveU backpack: strong data, long battery, stream from anywhere.',tags:['LiveU','Bonded data'],price:'Book the backpack'},
+ {k:'pc',n:'PC Builds & Tech Help',art:I('C_0Ypqip8uE'),tone:'#ffc21f',i:'🖥',d:'PC builds, PC problems, monitor swaps — and streaming on M2–M5 Macs.',tags:['Builds','Repairs','Mac'],price:'Let\'s talk'},
+ {k:'podcast',n:'Podcast & Studio Rooms',art:I('C7SJ2H2Jb1u'),tone:'#ff6a3d',i:'🎙',d:'Podcast rooms that stream to Twitch, YouTube and Facebook at the same time.',tags:['Cameras','Mics','Multi-cam'],price:'Custom'},
+ {k:'clips',n:'Clip Editing for Streamers',art:P('DL6R5GfgU5Y'),tone:'#fe2c55',badge:'From $20',i:'✂️',d:'Your streams cut into TikToks, Shorts and Reels. 5 clips $20 → 100 clips $250.',tags:['TikTok','Shorts','Reels'],price:'From $20'},
+ {k:'editing',n:'Video Editing & Promo',art:I('DLCBhvQAelM'),tone:'#25f4ee',i:'🎬',d:'YouTube videos, 20vs1 clips, thumbnails, flyers and social media promo.',tags:['YouTube','Thumbnails','Flyers'],price:'Custom'},
+ {k:'virtual',n:'Virtual Setup · Any State',art:P('DL35-PvAM7V'),tone:'#7c8cff',i:'🌎',d:"Not in Atlanta? 1X sets you up virtually, wherever you are.",tags:['Remote','Screen share'],price:'Let\'s talk'},
+];
+const WORK=[
+ ['C9vrXHFAzsx','FunnyMarco','@funnymarco','Full gaming setup — the after','setup celeb',['twitch'],'Gaming setup for FunnyMarco: new desk, monitor and chair, built and lit.'],
+ ['C_9OZKeAzlz','Rich Homie Quan','@richhomiequan','First stream — taught OBS + Streamlabs','stream celeb',['twitch','kick'],'“First stream with Rich Homie Quan was a lit time” — teaching him how to stream and work OBS and Streamlabs. Rest easy, Quan.'],
+ ['DgCRYJENp5Y','Deshae Frost','@deshaefrost','Pulled up, fixed the PC + camera','stream celeb',['twitch'],'Deshae had camera issues and PC issues. 1X pulled up and got it done right away.'],
+ ['DcRGHakxeMe','Spice','@spiceofficial','Got her live on Twitch','stream celeb',['twitch'],'“I officially helped Spice with streaming” — the moment the stream went live.'],
+ ['DL6ScLzgvhb','Brooklyn Frost','','Streaming setup','stream celeb',['twitch'],'Helping Brooklyn Frost with her streaming setup.'],
+ ['DJ5e9-AA_wb','RayRay McCloud III','@rayraymccloudiii','Garage setup — before & after','setup celeb',['twitch'],'RayRay McCloud\'s garage setup, before and after.'],
+ ['DUREXzYiTSx','Ralo','@ralofamgoon','Streaming setup','stream celeb',['twitch'],'Just helped Ralo with streaming — PC, PlayStation 5 and multi-camera plans.'],
+ ['DPXwJ-JAGDd','Mike WiLL Made-It studio','@mikewillmadeit','IRL backpack stream from the studio','irl celeb',[],'Book the backpack for the best IRL streaming — this one was a stream at Mike WiLL Made-It\'s studio.'],
+ ['C9FJrSPAqAH','Swipe God Big Pirate','@swipegod.bigpirate','Setup + overlays done','setup celeb',['twitch'],'Swipe God Big Pirate\'s setup, done by 1X.'],
+ ['DMgQzQ1JmJt','Collab Studios ATL','@collabstudiosatl','Studio streaming setup — done ✅','studio podcast',[],'Just did the Collab Studios ATL setup. Come stream.'],
+ ['DfshGUQzE8x','Kira Amari','@kirahamari','Elgato, Stream Deck + streaming center','stream',['tiktok'],'Getting people ready for GTA 6 — setting up Elgato, Stream Deck and their streaming center.'],
+ ['C9iVfbiJDzf','Kingsell','@kingsell_','Twitch, Facebook & YouTube podcast setup','podcast',['twitch','facebook','youtube'],'Podcast set streaming to Twitch, Facebook and YouTube.'],
+ ['DNPmsPxgmn4','Studio / streaming room','@atled_clouds','Streaming room build','setup',[],'Studio and streaming room setup.'],
+ ['DL6R5GfgU5Y','Multistream','@atled_clouds','Live on TikTok + Twitch at once','stream',['tiktok','twitch'],'Helped him go live on TikTok and Twitch at the same time.'],
+ ['DcwD69XCc5R','Marco Summers','@marcosummers','Monitor replacement + OBS hookup','tech',[],'Marco Summers booked a monitor replacement and OBS hookup.'],
+ ['DJChUZ8pbWc','Big Homie Blocks','@bighomieblocks','Twitch setup','stream',['twitch'],'Setting up Big Homie Blocks on his Twitch.'],
+ ['C6w6YZ7gCCv','LED cloud ceiling','@atled_clouds','Lightning cloud ceiling','clouds',[],'LED cloud ceiling with lightning — book your clouds.'],
+ ['DfwDByjg1TE','GTA 6 ready','@atled_clouds','OBS + gaming setup, GTA 6 ready','setup stream',['twitch'],'Everyone getting right for GTA 6 — OBS and gaming setups.'],
+ ['DL1i6EsgZ8S','LiveU backpack','@atled_clouds','IRL kit — stream anywhere','irl',[],'The package came through. IRL streaming anywhere with good data and batteries that don\'t die.'],
+ ['C2YnLpYg4n3','LED cloud ceiling','@atled_clouds','Gold clouds','clouds',[],'Who want they clouds done?'],
+ ['C6Ul3OSAu2n','LED cloud ceiling','@atled_clouds','Night-sky clouds','clouds',[],'Book the LED clouds now.'],
+ ['C9h-vkBAvv3','Podcast room','@atled_clouds','Podcast room setup','podcast studio',[],'Podcast room setup — book now if you want your podcast set up.'],
+ ['DL35-PvAM7V','Josselyn Morris','@josselynmorris','Virtual streaming setup','stream virtual',[],'Helped Josselyn Morris with her streaming virtually — you don\'t have to be in Atlanta.'],
+ ['DKnkwHcggEf','Store run','@atled_clouds','We shop together','setup',[],'“We going go to the store together and get everything — don\'t worry about it, just book me.”'],
+ ['DKnkjMCANLv','Before the build','@atled_clouds','Room before the setup','setup',[],'Before and after — book 1X for your gaming setup.'],
+ ['C_0Y38FpifW','Starter kit','@atled_clouds','Everything to start streaming','setup stream',[],'Everything a creator needs to start streaming: webcam, interface, mic and arm.'],
+ ['DMkEDvwAaVa','Stream Deck setup','@atled_clouds','Streaming help','stream',[],'Book now for your streaming help.'],
+ ['DV-G5XeADBO','Streaming help','@atled_clouds','Just finished — we lit','stream',[],'Just finished helping with streaming.'],
+ ['C_YhBkUJe33','1X\'s own setup','@1xsboylive','The founder\'s own gaming setup','setup',['twitch','kick'],'1X\'s own gaming setup.'],
+].map(([id,name,h,t,cat,pl,desc])=>({id,name,h,t,cat:cat.split(' '),pl,desc}));
+const FILTERS=[['all','All builds'],['celeb','Celebs & creators'],['setup','Gaming setups'],['stream','Streaming & OBS'],['clouds','LED clouds'],['irl','IRL'],['podcast','Podcast & studio'],['tech','Tech & virtual']];
+const TST=[
+ {id:'DgCRYJENp5Y',who:'Deshae Frost',h:'@deshaefrost',q:'Shout out to 1X, bro. He pulled up, fixed my PC… had some camera issues, PC issues. He pulled up, knew what to do, and got it done right away.',c:'#9146ff'},
+ {id:'DLDXMBHg_fs',who:'Young Guns CEO',h:'@younggunsceo',q:"If you got a setup and you don't got this man in the chair, you not set up right. You're going to have some glitches somewhere.",c:'#53fc18'},
+ {id:'Df-ZkfxtxWy',who:'RayRay McCloud III',h:'@rayraymccloudiii',q:'Get up, my dog, 1X. He really [with it]. Know what he doing. A1, real quick.',c:'#3cf0dc'},
+];
+const PROOF=[
+ ['“I officially helped Spice with streaming — make sure y\'all go support her on Twitch.”','@spiceofficial · Twitch'],
+ ['“Just did @collabstudiosatl setup, we done ✅ — come stream.”','Collab Studios ATL'],
+ ['“Helped my boy go live on TikTok and Twitch at the same time.”','Multistream setup'],
+ ['“Book the backpack now for the best IRL streaming — just did a stream at Mike WiLL Made-It\'s studio.”','IRL · LiveU'],
+];
+const CHAT=[
+ ['deshaefrost','#b28cff','He pulled up, knew what to do, and got it done right away.','V'],
+ ['younggunsceo','#53fc18','If you don\'t got this man in the chair, you not set up right.','V'],
+ ['atled_clouds','#3cf0dc','Just finished helping @deshaefrost setup ✅','M'],
+ ['rayraymccloudiii','#ff7ad9','Know what he doing. A1, real quick.','V'],
+ ['atled_clouds','#3cf0dc','I officially helped @spiceofficial with streaming — go support her on Twitch','M'],
+ ['deshaefrost','#b28cff','Shout out to 1X, bro.','V'],
+ ['atled_clouds','#3cf0dc','Helped my boy go live on TikTok and Twitch at the same time','M'],
+ ['younggunsceo','#53fc18','You\'re going to have some glitches somewhere. Yeah, we\'re going to get right.','V'],
+ ['atled_clouds','#3cf0dc','We going to the store together and get everything — just book me','M'],
+ ['atled_clouds','#3cf0dc','Book the backpack for the best IRL streaming 🎒','M'],
+ ['atled_clouds','#3cf0dc','Not in Atlanta? I can do it virtually if you in another state','M'],
+];
+const TOASTS=[
+ ['C9vrXHFAzsx','@funnymarco','gaming setup — done ✅'],
+ ['DcRGHakxeMe','@spiceofficial','went live on Twitch ✅'],
+ ['DMgQzQ1JmJt','@collabstudiosatl','studio setup — done ✅'],
+ ['C9FJrSPAqAH','@swipegod.bigpirate','setup done ✅'],
+ ['C9iVfbiJDzf','@kingsell_','podcast setup — Twitch, FB, YouTube ✅'],
+ ['DUREXzYiTSx','@ralofamgoon','streaming help ✅'],
+ ['DcwD69XCc5R','@marcosummers','monitor + OBS hookup ✅'],
+ ['DPXwJ-JAGDd','IRL backpack','stream at Mike WiLL Made-It\'s studio ✅'],
+ ['DgCRYJENp5Y','@deshaefrost','PC + camera fixed ✅'],
+];
+const HERO=[
+ ['DNPmsPxgmn4','Streaming room build','@atled_clouds · Atlanta'],
+ ['C9vrXHFAzsx','FunnyMarco — gaming setup','@funnymarco · Twitch'],
+ ['C6w6YZ7gCCv','LED cloud ceiling','Lightning clouds · @atled_clouds'],
+ ['DfwDByjg1TE','GTA 6-ready setup','OBS + gaming · @atled_clouds'],
+ ['DcRGHakxeMe','Spice goes live','@spiceofficial · Twitch'],
+ ['DJqTFqKAYH8','RayRay McCloud III','@rayraymccloudiii · streaming setup'],
+];
+const CLIPS=[[5,20],[10,50],[20,75],[30,85],[40,95],[50,120],[60,150],[70,175],[80,185],[90,220],[100,250]];
+const NAMES=['Rich Homie Quan','FunnyMarco','Brooklyn Frost','Deshae Frost','RayRay McCloud III','Spice','Ralo','Swipe God Big Pirate','Mike WiLL Made-It studio','Collab Studios ATL','Young Guns CEO','Kingsell','Marco Summers','Big Homie Blocks','Kira Amari'];
+
+/* ============ helpers ============ */
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const platBadges=pl=>pl.map(p=>`<span style="background:${PCOL[p]};color:${PFG[p]||'#fff'}" title="${p}">${PICON[p]||''}</span>`).join('');
+
+/* lazy autoplay for every muted video */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{rootMargin:'150px'});
+const watch=r=>$$('video[data-auto]',r).forEach(v=>vio.observe(v));
+
+/* ============ HERO WALL ============ */
+(function(){
+  const wallVids=['C6w6YZ7gCCv','DNPmsPxgmn4','DfwDByjg1TE','C9vrXHFAzsx','DJqTFqKAYH8','C2YnLpYg4n3'];
+  const imgs=['DHTwxtkgLF-','DHTwhKuAHnA','C_0Ypqip8uE','DA6geqAplE2','C9FJOSjA4HJ','C7SJ2H2Jb1u','C9iXn6Zpalx','C9iVfbiJDzf','C2HkCG6AVoH','C58zNRNAiN8','DOOw4Z1AAd1','DHTw8kwgmRV','C_rKNRaAgnH','CtZd-IjrCVT','DA6ihxZpJMa','C9FV6_DgODX'];
+  const wall=$('#heroWall');const small=innerWidth<680;const cols=small?4:6;
+  for(let c=0;c<cols;c++){
+    const col=el('<div class="wall-col"></div>');const items=[];
+    for(let k=0;k<4;k++){const idx=(c*4+k);items.push(k===1&&c<wallVids.length&&!small?`<div><video muted loop playsinline preload="none" data-src="${V(wallVids[c])}" poster="${P(wallVids[c])}" data-auto></video></div>`:`<div><img src="${I(imgs[idx%imgs.length])}" alt="" loading="lazy"></div>`)}
+    col.innerHTML=items.join('')+items.join('');wall.appendChild(col)}
+  watch(wall);
+  const fw=$('#finalWall');
+  for(let c=0;c<5;c++){const col=el('<div class="wall-col"></div>');let h='';for(let k=0;k<4;k++)h+=`<div><img src="${I(imgs[(c*3+k+5)%imgs.length])}" alt="" loading="lazy"></div>`;col.innerHTML=h+h;fw.appendChild(col)}
+})();
+
+/* ============ HERO PLAYER ============ */
+(function(){
+  const A=$('#pvA'),B=$('#pvB');let cur=A,nxt=B,i=0,muted=true,timer;const blur=$('#pBlur'),prog=$('#pProg');
+  function load(v,k){const h=HERO[k%HERO.length];v.src=V(h[0]);v.poster=P(h[0]);v.load()}
+  function show(k){const h=HERO[k%HERO.length];$('#pTitle').textContent=h[1];$('#pWho').textContent=h[2];blur.style.backgroundImage=`url(${P(h[0])})`}
+  function swap(){i++;const prev=cur;cur=nxt;nxt=prev;cur.muted=muted;cur.currentTime=0;cur.play().catch(()=>{});cur.classList.add('on');prev.classList.remove('on');show(i);setTimeout(()=>{prev.pause();load(prev,i+1)},900);run()}
+  function run(){clearTimeout(timer);prog.style.transition='none';prog.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{prog.style.transition='width 9s linear';prog.style.width='100%'}));timer=setTimeout(swap,9000)}
+  load(A,0);load(B,1);show(0);A.classList.add('on');
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur.play().catch(()=>{});run()}else{cur.pause();clearTimeout(timer)}})});io.observe($('#player'));
+  A.loop=B.loop=true;
+  $('#pNext').onclick=()=>{swap();xp(5,'player')};
+  $('#pMute').onclick=e=>{muted=!muted;cur.muted=muted;e.currentTarget.innerHTML=muted?'<svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>':'<svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';xp(5,'sound')};
+})();
+
+/* ============ CHAT ============ */
+(function(){
+  const box=$('#chat');let k=0;
+  function add(){const [u,c,t,b]=CHAT[k++%CHAT.length];const badge=b==='M'?'<span class="bd" style="background:#00ad03">⚔</span>':'<span class="bd" style="background:#bf94ff">✓</span>';
+    box.appendChild(el(`<div class="msg">${badge}<span class="u" style="color:${c}">${u}</span>: ${esc(t)}</div>`));while(box.children.length>14)box.firstElementChild.remove()}
+  for(let n=0;n<5;n++)add();
+  if(!RM)setInterval(()=>{if(!document.hidden)add()},2600);
+})();
+
+/* ============ NAMES ============ */
+$('#names').innerHTML=[...NAMES,...NAMES].map(n=>`<span>${esc(n)}</span><i></i>`).join('');
+$('#platTrack').innerHTML+= $('#platTrack').innerHTML;
+
+/* ============ OFFERS ============ */
+$('#offers-grid').innerHTML=SVC.map((s,n)=>`<button class="box rv ${['','d1','d2','d3'][n%4]}" style="--tone:${s.tone}" data-quiz="${s.k}">
+  <div class="box-art"><img src="${s.art}" alt="" loading="lazy">${s.badge?`<span class="badge" style="background:${s.tone};color:#000">${s.badge}</span>`:''}<span class="ic">${s.i}</span><span class="t">${esc(s.n)}</span></div>
+  <div class="box-meta"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="price"><span>${esc(s.price)}</span><span>Book →</span></div></div></button>`).join('');
+
+/* ============ WORK GRID ============ */
+let filter='all',query='',shown=12;
+function matches(w){if(filter!=='all'&&!w.cat.includes(filter))return false;if(!query)return true;const hay=(w.name+' '+w.h+' '+w.t+' '+w.desc+' '+w.cat.join(' ')+' '+w.pl.join(' ')).toLowerCase();return query.split(/\s+/).every(q=>hay.includes(q.replace(/^#/,'')))}
+function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,n])=>{const c=k==='all'?WORK.length:WORK.filter(w=>w.cat.includes(k)).length;return `<button class="chip ${k===filter?'on':''}" data-f="${k}" role="tab" aria-selected="${k===filter}">${n}<span class="c">${c}</span></button>`}).join('')}
+function renderClips(){
+  const list=WORK.filter(matches);const g=$('#clipsGrid');
+  g.innerHTML=list.length?list.slice(0,shown).map(w=>`<button class="clip" data-open="${w.id}">
+   <div class="th"><img src="${P(w.id)}" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><div class="ov"></div>
+   <div class="tl"><span class="built-pill">✓ Built</span></div><div class="tr">${platBadges(w.pl)}</div>
+   <div class="play"><svg class="ico" viewBox="0 0 24 24" style="fill:#fff;stroke:none"><path d="M7 4v16l13-8z"/></svg></div>
+   <div class="bl"><b>${esc(w.t)}</b><span>${esc(w.h||w.name)}</span></div></div></button>`).join(''):`<div class="empty">No builds match “${esc(query)}”. <a href="tel:${CFG.tel}" style="color:var(--teal)">Call 1X</a> — he's probably done it anyway.</div>`;
+  $('#moreBtn').style.display=list.length>shown?'':'none';
+  if(matchMedia('(hover:hover)').matches)$$('.clip',g).forEach(c=>{const v=$('video',c);c.addEventListener('mouseenter',()=>{if(!v.src)v.src=V(c.dataset.open);v.play().then(()=>c.classList.add('playing')).catch(()=>{})});c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('playing')})});
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;shown=12;renderFilters();renderClips();xp(4,'filter-'+filter)});
+$('#moreBtn').onclick=()=>{shown+=8;renderClips();xp(6,'more')};
+function doSearch(q){query=q.trim().toLowerCase();filter='all';shown=40;renderFilters();renderClips();document.getElementById('work').scrollIntoView({behavior:'smooth'});if(query)xp(8,'search')}
+renderFilters();renderClips();
+/* rail */
+const RAIL=[['C_9OZKeAzlz','Rich Homie Quan','First stream · Kick & Twitch'],['C9vrXHFAzsx','FunnyMarco','Gaming setup'],['DL6ScLzgvhb','Brooklyn Frost','Streaming setup'],['DgCRYJENp5Y','Deshae Frost','PC + camera'],['DJ5e9-AA_wb','RayRay McCloud III','Garage setup'],['DcRGHakxeMe','Spice','Live on Twitch'],['DUREXzYiTSx','Ralo','Streaming'],['C9FJrSPAqAH','Swipe God Big Pirate','Setup + overlays'],['DPXwJ-JAGDd','Mike WiLL Made-It','IRL studio stream'],['DMgQzQ1JmJt','Collab Studios ATL','Studio'],['DLDXMBHg_fs','Young Guns CEO','Setup'],['C9iVfbiJDzf','Kingsell','Podcast'],['DcwD69XCc5R','Marco Summers','Monitor + OBS'],['DJChUZ8pbWc','Big Homie Blocks','Twitch'],['DfshGUQzE8x','Kira Amari','Stream center'],['DL35-PvAM7V','Josselyn Morris','Virtual setup']];
+$('#rail').innerHTML=RAIL.map(([id,n,s])=>`<div class="ch" data-open="${id}" role="button" tabindex="0"><img src="${P(id)}" alt="" loading="lazy"><div class="n"><b>${esc(n)}</b><span>${esc(s)}</span></div><span class="st"><i></i>Built</span></div>`).join('');
+
+/* ============ TESTIMONIALS ============ */
+$('#tstGrid').innerHTML=TST.map((t,n)=>`<article class="tst rv ${['','d1','d2'][n]}" style="--glow:${t.c}99;--glow2:${t.c}">
+  <div class="vid" data-open="${t.id}" data-t="1"><video muted loop playsinline preload="none" data-src="${V(t.id)}" poster="${P(t.id)}" data-auto></video><span class="snd">🔊 Hear it</span></div>
+  <div class="q"><blockquote>${esc(t.q)}</blockquote><div class="who"><img src="${P(t.id)}" alt=""><div><b>${esc(t.who)}<span class="vf" style="background:${t.c}">✓</span></b><span>${esc(t.h)} · recorded on site</span></div></div></div></article>`).join('');
+$('#proofBand').innerHTML=PROOF.map(([q,s],n)=>`<div class="proof rv ${['','d1','d2','d3'][n]}">${esc(q)}<small>${esc(s)}</small></div>`).join('');
+
+/* ============ THEATER ============ */
+const theater=$('#theater'),thV=$('#thV');
+function openTheater(id){
+  const w=WORK.find(x=>x.id===id)||{};const t=TST.find(x=>x.id===id);const h=HERO.find(x=>x[0]===id);
+  $('#thT').textContent=t?t.who:(w.t||(h&&h[1])||'Built by 1X');
+  $('#thW').textContent=t?t.h:(w.h||w.name||'@atled_clouds');
+  $('#thD').textContent=t?('“'+t.q+'”'):(w.desc||'');
+  $('#thGo').dataset.quiz=(w.cat&&({clouds:'clouds',irl:'irl',podcast:'podcast',stream:'stream',setup:'setup',tech:'pc'})[w.cat[0]])||'setup';
+  thV.src=V(id);thV.poster=P(id);openModal(theater);thV.muted=false;thV.play().catch(()=>{thV.muted=true;thV.play().catch(()=>{})});xp(10,'watch-'+id);
+}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openTheater(o.dataset.open)}});
+$('#rail').addEventListener('keydown',e=>{if(e.key==='Enter'){const o=e.target.closest('[data-open]');if(o)openTheater(o.dataset.open)}});
+
+/* ============ MODALS ============ */
+let openCount=0;
+function openModal(m){$$('.modal.open').forEach(x=>{if(x!==m)closeModal(x)});m.classList.add('open');document.body.style.overflow='hidden';openCount++;const f=m.querySelector('.x');setTimeout(()=>f&&f.focus({preventScroll:true}),50)}
+function closeModal(m){m.classList.remove('open');document.body.style.overflow='';if(m===theater){thV.pause();thV.removeAttribute('src');thV.load()}}
+$$('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal(m)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.open').forEach(closeModal)});
+
+/* ============ QUIZ ============ */
+const PLATS=[['twitch','Twitch'],['kick','Kick'],['youtube','YouTube'],['tiktok','TikTok'],['facebook','Facebook'],['rumble','Rumble'],['new','Starting fresh']];
+const WHERE=[['atl','📍 Atlanta area','He comes to you'],['virtual','🌎 Outside Atlanta','Virtual setup']];
+const WHEN=[['asap','⚡ ASAP'],['week','This week'],['month','This month']];
+const sel={svc:new Set(),plat:new Set(),where:'',when:''};
+$('#qzSvc').innerHTML=SVC.map(s=>`<button class="opt" data-v="${s.k}"><span class="oi">${s.i}</span>${esc(s.n)}</button>`).join('');
+$('#qzPlat').innerHTML=PLATS.map(([k,n])=>`<button class="opt" data-v="${k}"><span class="oi" style="color:${k==='tiktok'?'#fff':(PCOL[k]||'#fff')}">${PICON[k]||'✨'}</span>${n}</button>`).join('');
+$('#qzWhere').innerHTML=WHERE.map(([k,n,s])=>`<button class="opt" data-v="${k}">${n}<small>${s}</small></button>`).join('');
+$('#qzWhen').innerHTML=WHEN.map(([k,n])=>`<button class="opt" data-v="${k}" style="min-height:0">${n}</button>`).join('');
+function toggle(set,host){host.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const v=b.dataset.v;if(set.has(v)){set.delete(v);b.classList.remove('on')}else{set.add(v);b.classList.add('on');xp(3,'q-'+v)}})}
+toggle(sel.svc,$('#qzSvc'));toggle(sel.plat,$('#qzPlat'));
+function single(key,host){host.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;$$('.opt',host).forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[key]=b.dataset.v;xp(3,'q-'+key)})}
+single('where',$('#qzWhere'));single('when',$('#qzWhen'));
+let step=1;
+function go(s){step=s;$$('.qz-step').forEach(x=>x.classList.toggle('on',+x.dataset.s===s));$$('#qzProg i').forEach((x,n)=>x.classList.toggle('on',n<Math.min(s,4)));$('#qzXp').textContent=s<5?`+${s*25} XP`:'';$('#quiz .sheet').scrollTop=0}
+$('#quiz').addEventListener('click',e=>{if(e.target.closest('[data-next]'))go(step+1);if(e.target.closest('[data-back]'))go(step-1)});
+function openQuiz(pre){
+  if(pre){if(pre.startsWith('clips:')){sel.svc.add('clips');sel.clipPack=pre.slice(6)}else sel.svc.add(pre)}
+  $$('#qzSvc .opt').forEach(b=>b.classList.toggle('on',sel.svc.has(b.dataset.v)));
+  go(1);openModal($('#quiz'));xp(10,'quiz-open');
+}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-quiz]');if(!q||q.closest('.modal#quiz'))return;if(q.tagName==='A')e.preventDefault();openQuiz(q.dataset.quiz||'')});
+const svcName=k=>(SVC.find(s=>s.k===k)||{}).n||k;
+$('#qzSubmit').onclick=()=>{
+  const name=$('#qName').value.trim(),phone=$('#qPhone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  $('#fName').classList.toggle('bad',!name);$('#fPhone').classList.toggle('bad',phone.length!==10);
+  if(!name||phone.length!==10)return;
+  const svcs=[...sel.svc].map(svcName),plats=[...sel.plat].map(p=>(PLATS.find(x=>x[0]===p)||[0,p])[1]);
+  const where=sel.where==='virtual'?'Outside Atlanta (virtual)':sel.where==='atl'?'Atlanta area':'';
+  const when=(WHEN.find(w=>w[0]===sel.when)||[0,''])[1].replace('⚡ ','');
+  const ig=$('#qIg').value.trim(),note=$('#qNote').value.trim();
+  const fmt=`(${phone.slice(0,3)}) ${phone.slice(3,6)}-${phone.slice(6)}`;
+  const lines=[`Hey 1X! I'm ${name} — I found you on the ATL LED Clouds website.`,
+    svcs.length?`I want: ${svcs.join(', ')}${sel.clipPack?' ('+sel.clipPack+')':''}`:'I want my setup done.',
+    plats.length?`Platforms: ${plats.join(', ')}`:'',where?`Location: ${where}`:'',when?`Timing: ${when}`:'',ig?`My handle: ${ig}`:'',note?`Notes: ${note}`:'',`My number: ${fmt}`].filter(Boolean);
+  $('#qzSms').href=`sms:${CFG.tel}?&body=${encodeURIComponent(lines.join('\n'))}`;
+  $('#qzSum').innerHTML=`<b>${esc(name)}</b> · ${esc(fmt)}<br>${svcs.length?'<b>Building:</b> '+esc(svcs.join(', '))+'<br>':''}${plats.length?'<b>Platforms:</b> '+esc(plats.join(', '))+'<br>':''}${where?'<b>Where:</b> '+esc(where)+'<br>':''}${when?'<b>When:</b> '+esc(when):''}`;
+  const lead={name,phone:fmt,services:svcs,platforms:plats,where,when,handle:ig,notes:note,clipPack:sel.clipPack||'',at:new Date().toISOString(),page:location.href};
+  try{localStorage.setItem('atl_lead',JSON.stringify(lead))}catch(e){}
+  if(CFG.leadWebhook){fetch(CFG.leadWebhook,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(lead)}).catch(()=>{})}
+  go(5);xp(40,'lead');achieve('🏆','Loadout locked in','Max XP — now send it to 1X');
+};
+
+/* ============ CLIP CALCULATOR ============ */
+(function(){
+  const r=$('#cR');
+  $('#cT').innerHTML=CLIPS.map(([n],k)=>`<button data-k="${k}">${n}</button>`).join('');
+  $('#cPacks').innerHTML=[[0,'Starter'],[2,'Grow'],[5,'Pro'],[10,'Max']].map(([k,l])=>`<button data-k="${k}">${l}<small>${CLIPS[k][0]} · $${CLIPS[k][1]}</small></button>`).join('');
+  function set(k){k=+k;r.value=k;const [n,p]=CLIPS[k];$('#cN').textContent=n;$('#cP').textContent='$'+p;$('#cPer').textContent='$'+(p/n).toFixed(2)+' / clip';r.style.setProperty('--fill',(k/10*100)+'%');
+    $('#cGo').textContent=`Order ${n} clips — $${p}`;$('#cGo').dataset.quiz=`clips:${n} clips for $${p}`;
+    $$('#cT button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$$('#cPacks button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k))}
+  r.addEventListener('input',()=>{set(r.value);xp(2,'clip-'+r.value)});
+  $('#cT').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.k)});
+  $('#cPacks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(b.dataset.k);xp(3,'pack-'+b.dataset.k)}});
+  set(2);
+})();
+
+/* ============ BEFORE/AFTER ============ */
+(function(){const b=$('#ba'),r=$('input',b);r.addEventListener('input',()=>{b.style.setProperty('--x',r.value+'%')});r.addEventListener('change',()=>xp(8,'ba'),{once:true});
+  if(!RM){let t=0,auto=true;r.addEventListener('pointerdown',()=>auto=false);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&auto){const st=performance.now();(function f(now){if(!auto)return;const k=(now-st)/1000;if(k>2.6)return;const v=50+Math.sin(k*2.4)*30*(1-k/2.6);b.style.setProperty('--x',v+'%');r.value=v;requestAnimationFrame(f)})(st)}},{threshold:.6});io.observe(b)}})();
+
+/* ============ LED CLOUD COLORS ============ */
+(function(){
+  const v=$('#cloudVid');let storm=null;
+  $('#swatches').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;$$('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');clearInterval(storm);
+    if(b.dataset.h==='storm'){let h=0;v.style.transition='filter .9s';storm=setInterval(()=>{h=(h+60)%360;v.style.filter=`hue-rotate(${h}deg) saturate(1.5)`},900)}
+    else v.style.filter=`hue-rotate(${b.dataset.h}deg) saturate(1.35)`;xp(4,'sw-'+b.dataset.h);if(window.skyTint)skyTint(getComputedStyle(b).getPropertyValue('--c'))});
+  $('#boltBtn').onclick=()=>{const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');if(window.strike)strike(true);xp(6,'bolt'+Date.now()%3)};
+})();
+
+/* ============ XP / ACHIEVEMENTS ============ */
+const LEVELS=[[0,'Viewer'],[40,'Follower'],[90,'Subscriber'],[150,'Mod'],[220,'VIP'],[300,'Booked']];
+let XP=0;const got=new Set();
+function lvl(){let k=0;LEVELS.forEach((l,n)=>{if(XP>=l[0])k=n});return k}
+function xp(n,key){if(key&&got.has(key))return;if(key)got.add(key);const before=lvl();XP+=n;const L=lvl();
+  const hud=$('#hud');
+  const lo=LEVELS[L][0],hi=(LEVELS[L+1]||[LEVELS[L][0]+1])[0];
+  $('#hudBar').style.width=(L===LEVELS.length-1?100:((XP-lo)/(hi-lo)*100))+'%';
+  $('#hudLv').textContent='LV '+(L+1);$('#hudName').textContent=LEVELS[L][1];$('#hudXp').textContent=XP+' XP';
+  if(L===LEVELS.length-1){hud.classList.add('max');$('#hudHint').innerHTML='<b>Max level.</b> Tap to claim your setup →'}
+  else $('#hudHint').innerHTML=`${hi-XP} XP to <b>${LEVELS[L+1][1]}</b> · explore, watch, tap`;
+  if(L>before)achieve('⬆️','Level up: '+LEVELS[L][1],L>=3?'You know the vibe. Ready to book?':'+'+n+' XP');
+}
+function toast(html,cls='',ms=5200){const t=el(`<div class="toast ${cls}">${html}</div>`);const box=$('#toasts');box.appendChild(t);while(box.children.length>2)box.firstElementChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},ms)}
+function achieve(ic,t,s){toast(`<span class="tro">${ic}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div>`,'ach',4200)}
+/* section achievements */
+const SECT={offers:['🧭','Browsed the menu',12],levels:['🎮','Picked a level',12],clouds:['⛈','Saw the clouds',12],work:['🎬','Checked the receipts',12],ba:['🪄','Before → after',10],love:['💬','Heard from clients',12],clips:['✂️','Clip shop unlocked',10],founder:['🎮','Met the founder',12],book:['📞','Final boss: book it',15]};
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const [ic,t,n]=SECT[e.target.id];if(!got.has('sec-'+e.target.id)){xp(n,'sec-'+e.target.id);achieve(ic,'Achievement: '+t,'+'+n+' XP')}sio.unobserve(e.target)}}),{threshold:.3});
+Object.keys(SECT).forEach(id=>{const s=document.getElementById(id);if(s)sio.observe(s)});
+
+/* ============ SOCIAL-PROOF TOASTS ============ */
+(function(){let k=0;function next(){if(document.hidden||$('.modal.open')){return}const [id,u,t]=TOASTS[k++%TOASTS.length];toast(`<img src="${P(id)}" alt=""><div><b>${esc(u)}</b> ${esc(t)}<small>ATL LED Clouds · from his page</small></div>`)}
+  setTimeout(()=>{next();setInterval(next,16000)},9000)})();
+
+/* ============ SLIDE-IN + EXIT INTENT ============ */
+(function(){
+  const si=$('#slidein');
+  setTimeout(()=>{if(store.get('si')||$('.modal.open'))return;store.set('si',1);si.classList.add('show');const v=$('video',si);v.src=v.dataset.src;v.play().catch(()=>{})},32000);
+  $('#siX').onclick=()=>{si.classList.remove('show');$('video',si).pause()};
+  si.addEventListener('click',e=>{if(e.target.closest('[data-quiz],[data-call]'))si.classList.remove('show')});
+  document.addEventListener('mouseout',e=>{if(e.clientY<=0&&!e.relatedTarget&&!store.get('exit')&&!$('.modal.open')&&performance.now()>12000){store.set('exit',1);openModal($('#exit'))}});
+})();
+
+/* ============ NAV + REVEAL ============ */
+const nav=$('#nav');addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>30);if(scrollY>innerHeight*.9)$('#hud').classList.add('show')},{passive:true});
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
+$$('.rv').forEach(x=>rio.observe(x));
+watch(document);
+setTimeout(()=>xp(5,'arrive'),2500);
+document.addEventListener('click',e=>{if(e.target.closest('[data-call]'))xp(50,'call');if(e.target.closest('[data-text]'))xp(40,'text')});
+
+/* ============ LED CLOUD SKY (canvas) ============ */
+(function(){
+  const cv=$('#sky'),cx=cv.getContext('2d');const PAL=['#3cf0dc','#9146ff','#53fc18','#ff3b47','#ffc21f','#4cc3ff','#fe2c55'];
+  let W,H,S=.5,clouds=[],bolts=[],sprites={},tint=null,tintT=0;
+  function sprite(col){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,col);gr.addColorStop(.35,col+'aa');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(0,0,256,256);return c}
+  PAL.forEach(c=>sprites[c]=sprite(c));sprites['#ffffff']=sprite('#ffffff');
+  function size(){W=cv.width=Math.round(innerWidth*S);H=cv.height=Math.round(innerHeight*S)}
+  function mk(){const n=innerWidth<680?7:12;clouds=[];for(let i=0;i<n;i++){const puffs=[];const m=5+Math.random()*4|0;for(let j=0;j<m;j++)puffs.push([(Math.random()-.5)*1.8,(Math.random()-.5)*.55,.45+Math.random()*.6]);clouds.push({x:Math.random()*W,y:Math.random()*H,s:(50+Math.random()*90),p:puffs,c:i%PAL.length,ph:Math.random()*6,vx:(Math.random()*.12+.04)*(Math.random()<.5?-1:1),d:.4+Math.random()*.8,f:0})}}
+  size();mk();addEventListener('resize',()=>{size();mk()});
+  window.skyTint=c=>{tint=c.trim();tintT=performance.now()};
+  function bolt(cl){const pts=[[cl.x,cl.y]];let x=cl.x,y=cl.y;const len=H*(.25+Math.random()*.35);while(y<cl.y+len){x+=(Math.random()-.5)*28*S*2;y+=(10+Math.random()*18)*S*2;pts.push([x,y])}return{pts,t:0,c:PAL[cl.c],br:Math.random()<.6?pts.slice(2+Math.random()*3|0).map((p,i)=>[p[0]+(i*9*(Math.random()<.5?-1:1))*S*2,p[1]+i*7*S*2]).slice(0,5):null}}
+  window.strike=(big)=>{const cl=clouds[Math.random()*clouds.length|0];cl.f=1;bolts.push(bolt(cl));if(big){setTimeout(()=>{cl.f=1;bolts.push(bolt(cl))},140)}};
+  let last=0,next=1500,sy=0;
+  function frame(t){
+    if(document.hidden){requestAnimationFrame(frame);return}
+    const dt=Math.min(50,t-last);last=t;sy=scrollY*S;
+    cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    const tintA=tint?Math.max(0,1-(t-tintT)/6000):0;
+    for(const cl of clouds){
+      cl.x+=cl.vx*dt*.06;cl.ph+=dt*.00012;if(cl.x<-cl.s*2)cl.x=W+cl.s*2;if(cl.x>W+cl.s*2)cl.x=-cl.s*2;
+      const y=((cl.y-sy*cl.d*.35)%(H+cl.s*3)+H+cl.s*3)%(H+cl.s*3)-cl.s*1.5;
+      const a=PAL[(cl.c+Math.floor(cl.ph))%PAL.length],b=PAL[(cl.c+Math.floor(cl.ph)+1)%PAL.length],k=cl.ph%1;
+      cl.f*=Math.pow(.9,dt/16);
+      const base=.15+cl.f*.45;
+      for(const [dx,dy,r] of cl.p){const R=cl.s*r*2,X=cl.x+dx*cl.s-R/2,Y=y+dy*cl.s-R/2;
+        cx.globalAlpha=base*(1-k);cx.drawImage(sprites[a],X,Y,R,R);cx.globalAlpha=base*k;cx.drawImage(sprites[b],X,Y,R,R);
+        if(tintA>0&&sprites[tint]){cx.globalAlpha=tintA*.35;cx.drawImage(sprites[tint],X,Y,R,R)}
+        if(cl.f>.05){cx.globalAlpha=cl.f*.22;cx.drawImage(sprites['#ffffff'],X+R*.2,Y+R*.2,R*.6,R*.6)}}
+    }
+    cx.globalAlpha=1;
+    for(const b of bolts){b.t+=dt;const life=1-b.t/320;if(life<=0)continue;const flick=life*(b.t%90<45?1:.55);
+      const path=pts=>{cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]-sy*0):cx.moveTo(p[0],p[1]))};
+      cx.strokeStyle=b.c;cx.lineWidth=7*S*2;cx.globalAlpha=.35*flick;path(b.pts);cx.stroke();
+      cx.strokeStyle='#fff';cx.lineWidth=1.6*S*2;cx.globalAlpha=flick;path(b.pts);cx.stroke();
+      if(b.br){cx.lineWidth=1*S*2;cx.globalAlpha=.6*flick;path(b.br);cx.stroke()}}
+    bolts=bolts.filter(b=>b.t<320);
+    if(!RM&&t>next){strike(Math.random()<.35);next=t+1800+Math.random()*3800}
+    requestAnimationFrame(frame);
+  }
+  if(RM){frame(0)}else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
